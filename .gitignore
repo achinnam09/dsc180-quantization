@@ -1,6 +1,5 @@
 # Local virtual environments
 .venv/
-path/to/venv/
 
 # Python bytecode
 __pycache__/
@@ -19,5 +18,5 @@ kv_snapshots/
 results/head_errors.csv
 
 
-# Run logs (DSMLP background jobs)
+# Run logs (background GPU runs)
 logs/

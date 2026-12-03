@@ -1,9 +1,15 @@
 #!/usr/bin/env bash
-# Comprehensive KIVI test on a DSMLP GPU pod: unit tests, the Task 3 smoke test,
-# and the Task 4 LongBench subset with both prefill settings.
+# Full KIVI run: unit tests, a one-prompt smoke test, and the LongBench subset
+# with both prefill settings. A convenience wrapper: each stage is a plain
+# `uv run` command (shown below) that can also be run by hand.
 #
-# Run INSIDE the pod, from the repo root, in the background (pods don't keep stdout):
-#     source ~/private/.kivi_env && cd ~/private/dsc180-quantization
+# Runs on any hardware (CUDA, Apple MPS or CPU); the full subset needs a GPU to
+# finish in hours rather than days. Without a GPU, try a small run first:
+#     N=2 STAGES="pytest quant" bash scripts/run_kivi_tests.sh
+#
+# On a remote GPU machine, from the repo root, in the background (so the run
+# survives a closed terminal):
+#     source $PERSIST/.kivi_env     # if you used scripts/setup.sh
 #     mkdir -p logs && nohup bash scripts/run_kivi_tests.sh > logs/kivi_tests_$(date +%m%d_%H%M).log 2>&1 &
 # Watch it:
 #     tail -f logs/kivi_tests_*.log                      # whole run
@@ -22,15 +28,15 @@
 #   e.g.  STAGES="quant" nohup bash scripts/run_kivi_tests.sh > logs/quant.log 2>&1 &
 #
 # Resuming: the harness writes one line per finished prompt and skips finished
-# prompts on re-run, so after a pod timeout just run the same command again.
+# prompts on re-run, so after an interruption just run the same command again.
 #
 # Runtime estimate (N=30, 6 configs): per run (one prefill setting) the 240
 # prompts average ~3,590 input tokens (5 of 8 tasks are mostly truncated to
 # 4096) and at most 45K generated tokens per config (QMSum/MultiNews allow 512
 # each). Rough guess on an Ampere-class GPU: 15-40 min per config, so ~1.5-4 h
-# per prefill setting and ~3-8 h for both. Pods stop after 6 h: if `quant` is
-# slower than ~3 h, run `exact` separately (STAGES="exact") in a later
-# invocation or a second pod. Pre-Ampere GPUs (no bf16) will be much slower.
+# per prefill setting and ~3-8 h for both. The prefill settings can run
+# separately (STAGES="quant", then STAGES="exact"), e.g. if a pod has a time
+# limit. Pre-Ampere GPUs (no bf16) will be much slower.
 
 set -uo pipefail  # no -e: a failed stage is recorded and the next stage still runs
 
@@ -40,11 +46,12 @@ STAGES="${STAGES:-pytest smoke quant exact}"
 KIVI_TASKS="qasper qmsum multi_news trec triviaqa samsum lcc repobench-p"
 
 cd "$(dirname "$0")/.." || exit 1
-for env_file in "$HOME/private/.kivi_env" "$HOME/.kivi_env"; do
+# Environment written by scripts/setup.sh, if it was used (optional).
+for env_file in "${PERSIST:-$HOME}/.kivi_env" "$HOME/.kivi_env"; do
     # shellcheck disable=SC1090
     [ -f "$env_file" ] && source "$env_file" && break
 done
-command -v uv >/dev/null || { echo "ERROR: uv not on PATH; run scripts/dsmlp_setup.sh first"; exit 1; }
+command -v uv >/dev/null || { echo "ERROR: uv not on PATH; install uv (or run scripts/setup.sh) first"; exit 1; }
 mkdir -p logs
 
 FAILED=()
