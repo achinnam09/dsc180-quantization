@@ -133,7 +133,6 @@ If the pod has no `~/private`, the setup script uses `~` instead. Pods stop afte
 
 - **Offline errors:** no randomness; the prompt is fixed (`multifieldqa_en` #0).
 - **Generation:** greedy decoding. `--seed` (default 0) fixes which prompts are selected.
-- **Synthetic data:** `Synthesizer` is not seeded, so its output changes every run. It is not used for any result below.
 - **Hardware:** bf16 arithmetic differs slightly between MPS and CUDA, so borderline answers can change. Our results are from MPS.
 
 ## Configuration
@@ -169,7 +168,6 @@ src/
     main.py               # Offline experiment: errors over the last 100 positions, CSVs, figures
     visualize.py          # Plots
     kivi_cache.py         # KIVICache: the quantized cache used during generation
-    synthesizer.py        # Synthetic Q/K/V with injected outliers
   evaluation/
     run_longbench.py      # LongBench generation and scoring
     longbench_metrics.py  # Official LongBench metrics

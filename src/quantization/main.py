@@ -5,7 +5,6 @@ import numpy as np
 
 from metrics import compute_error_metrics
 from quantize import per_channel_quantization, per_token_quantization
-from synthesizer import Synthesizer
 from visualize import (
     plot_error_comparison,
     plot_errors_by_layer,
@@ -26,8 +25,6 @@ FIGURES_DIR = ROOT / "figures"
 RESULTS_DIR = ROOT / "results"
 
 data = torch.load(ROOT / "kv_snapshots" / "layer.pt")
-#synth = Synthesizer()
-#Q, K, V = synth.generate()
 Q = data["query"]
 K = data["keys"]
 V = data["values"]
