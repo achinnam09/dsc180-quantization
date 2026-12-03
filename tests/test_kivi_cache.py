@@ -1,4 +1,3 @@
-import numpy as np
 import pytest
 import torch
 from transformers import DynamicCache, Qwen3Config, Qwen3ForCausalLM

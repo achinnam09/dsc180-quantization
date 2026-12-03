@@ -1,5 +1,4 @@
 import numpy as np
-import matplotlib.pyplot as plt
 
 def quantize(X, bits, axis):
     z = X.min(axis=axis, keepdims=True)
