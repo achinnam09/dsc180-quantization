@@ -31,6 +31,7 @@ CONFIGS = {
     "kivi4": dict(bits=4, key_mode="channel", value_mode="token"),
     "token2": dict(bits=2, key_mode="token", value_mode="token"),
     "channel2": dict(bits=2, key_mode="channel", value_mode="channel"),
+    "tokchan2": dict(bits=2, key_mode="token", value_mode="channel"),
 }
 
 

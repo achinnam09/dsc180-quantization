@@ -164,7 +164,7 @@ def main():
     parser.add_argument("--tasks", nargs="+", default=KIVI_TASKS, choices=list(DATASET2PROMPT))
     parser.add_argument("--n", type=int, default=1, help="prompts per task")
     parser.add_argument("--seed", type=int, default=0, help="which random subset of prompts")
-    parser.add_argument("--configs", nargs="+", default=["fp16", "kivi4", "kivi2", "token2"],
+    parser.add_argument("--configs", nargs="+", default=["fp16", "kivi4", "kivi2", "token2", "channel2", "tokchan2"],
                         choices=list(CONFIGS))
     parser.add_argument("--max-length", type=int, default=4096, help="prompt token limit (KIVI: 4096)")
     parser.add_argument("--exact-prefill", action="store_true",

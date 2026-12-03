@@ -154,6 +154,7 @@ Cache configurations (`CONFIGS` in `kivi_generate.py`), all with `G=32` and `R=1
 | `kivi2` | per channel | per token | 2 |
 | `token2` | per token | per token | 2 |
 | `channel2` | per channel | per channel | 2 |
+| `tokchan2` | per token | per channel | 2 |
 
 ## Repository layout
 

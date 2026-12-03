@@ -13,7 +13,7 @@
 #
 # Options (environment variables):
 #     N=30                              prompts per task (KIVI's 8 tasks -> 8*N prompts)
-#     CONFIGS="fp16 kivi4 kivi2 token2" cache configs to compare
+#     CONFIGS="fp16 kivi4 kivi2 token2 channel2 tokchan2"   cache configs to compare
 #     STAGES="pytest smoke quant exact" which stages to run, in order:
 #         pytest  unit tests (should take < 1 min)
 #         smoke   Task 3 again: 1 Qasper prompt, 5 configs (a few minutes)
@@ -24,18 +24,18 @@
 # Resuming: the harness writes one line per finished prompt and skips finished
 # prompts on re-run, so after a pod timeout just run the same command again.
 #
-# Runtime estimate (N=30, 4 configs): per run (one prefill setting) the 240
+# Runtime estimate (N=30, 6 configs): per run (one prefill setting) the 240
 # prompts average ~3,590 input tokens (5 of 8 tasks are mostly truncated to
 # 4096) and at most 45K generated tokens per config (QMSum/MultiNews allow 512
-# each). Rough guess on an Ampere-class GPU: 15-40 min per config, so ~1-2.5 h
-# per prefill setting and ~2-5 h for both. Pods stop after 6 h: if `quant` is
-# slower than ~2.5 h, run `exact` separately (STAGES="exact") in a later
+# each). Rough guess on an Ampere-class GPU: 15-40 min per config, so ~1.5-4 h
+# per prefill setting and ~3-8 h for both. Pods stop after 6 h: if `quant` is
+# slower than ~3 h, run `exact` separately (STAGES="exact") in a later
 # invocation or a second pod. Pre-Ampere GPUs (no bf16) will be much slower.
 
 set -uo pipefail  # no -e: a failed stage is recorded and the next stage still runs
 
 N="${N:-30}"
-CONFIGS="${CONFIGS:-fp16 kivi4 kivi2 token2}"
+CONFIGS="${CONFIGS:-fp16 kivi4 kivi2 token2 channel2 tokchan2}"
 STAGES="${STAGES:-pytest smoke quant exact}"
 KIVI_TASKS="qasper qmsum multi_news trec triviaqa samsum lcc repobench-p"
 
