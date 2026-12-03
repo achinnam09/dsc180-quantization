@@ -10,13 +10,20 @@
 #     bash <repo>/scripts/setup.sh [branch]
 #
 # Options (environment variables):
-#     PERSIST=<dir>   where the repo, uv, Python and the Hugging Face cache go
-#                     (default: $HOME). Pick storage that survives a pod restart.
+#     PERSIST=<dir>    where the repo (code + results) and uv go (default: $HOME).
+#                      Pick storage that survives a pod restart.
+#     CACHE_DIR=<dir>  where the large, rebuildable files go: the Python
+#                      environment (~6 GB with CUDA torch), Python itself, the uv
+#                      cache and the Hugging Face cache (~4 GB model + LongBench).
+#                      Default: $PERSIST. Set it when persistent storage is small,
+#                      e.g. on NRP JupyterHub (5 GB home):
+#                          CACHE_DIR=/tmp/kivi bash scripts/setup.sh
+#                      If CACHE_DIR is wiped (pod restart), re-run this script to
+#                      rebuild it; results in $PERSIST are kept.
 #
 # What it does:
 #   1. Writes $PERSIST/.kivi_env with PATH/HF_HOME/uv settings and sources it
-#      from ~/.bashrc, so the ~4 GB model and LongBench data are cached in
-#      $PERSIST. In a new shell: `source $PERSIST/.kivi_env`.
+#      from ~/.bashrc. In a new shell: `source $PERSIST/.kivi_env`.
 #   2. Clones the repo (or fetches) and checks out the branch (default ac/week8).
 #   3. Installs uv if missing, runs `uv sync --frozen` (exact versions from uv.lock).
 #   4. Checks for a CUDA GPU and bf16 support. Without a GPU it only warns:
@@ -31,21 +38,28 @@ die() { echo "ERROR: $*" >&2; exit 1; }
 step() { echo; echo "=== [$(date '+%H:%M:%S')] $* ==="; }
 
 PERSIST="${PERSIST:-$HOME}"
-mkdir -p "$PERSIST"
+CACHE_DIR="${CACHE_DIR:-$PERSIST}"
+mkdir -p "$PERSIST" "$CACHE_DIR"
 REPO_DIR="$PERSIST/dsc180-quantization"
 ENV_FILE="$PERSIST/.kivi_env"
+# The Python environment lives in the repo (.venv) unless CACHE_DIR moves it out.
+if [ "$CACHE_DIR" = "$PERSIST" ]; then VENV_DIR="$REPO_DIR/.venv"; else VENV_DIR="$CACHE_DIR/venv"; fi
 
-step "Persistent directory: $PERSIST"
+step "Persistent directory (repo, results): $PERSIST"
 df -h "$PERSIST" | tail -1 || true
+step "Cache directory (environment, model): $CACHE_DIR"
+df -h "$CACHE_DIR" | tail -1 || true
 
 step "Environment file $ENV_FILE"
 cat > "$ENV_FILE" <<EOF
 # Written by scripts/setup.sh
 export PERSIST="$PERSIST"
+export CACHE_DIR="$CACHE_DIR"
 export PATH="$PERSIST/.local/bin:\$PATH"
-export HF_HOME="$PERSIST/hf_cache"
-export UV_CACHE_DIR="$PERSIST/.cache/uv"
-export UV_PYTHON_INSTALL_DIR="$PERSIST/.local/share/uv/python"
+export HF_HOME="$CACHE_DIR/hf_cache"
+export UV_CACHE_DIR="$CACHE_DIR/.cache/uv"
+export UV_PYTHON_INSTALL_DIR="$CACHE_DIR/.local/share/uv/python"
+export UV_PROJECT_ENVIRONMENT="$VENV_DIR"
 EOF
 # shellcheck disable=SC1090
 source "$ENV_FILE"
@@ -80,7 +94,7 @@ uv --version
 step "uv sync (first time downloads Python 3.13 + torch: several GB, a few minutes)"
 uv sync --frozen || die "uv sync failed"
 uv cache prune --ci >/dev/null 2>&1 || true  # drop build leftovers to save disk quota
-du -sh .venv "$UV_CACHE_DIR" 2>/dev/null || true
+du -sh "$UV_PROJECT_ENVIRONMENT" "$UV_CACHE_DIR" 2>/dev/null || true
 
 step "GPU check"
 if command -v nvidia-smi >/dev/null; then
@@ -103,7 +117,8 @@ else:
 EOF
 
 step "Done"
-echo "Repo: $REPO_DIR"
+echo "Repo and results: $REPO_DIR"
+echo "Environment and model cache: $CACHE_DIR"
 echo "In each new shell:  source $ENV_FILE && cd $REPO_DIR"
 echo "Then start the GPU run:"
 echo "  mkdir -p logs && nohup bash scripts/run_kivi_tests.sh > logs/kivi_tests_\$(date +%m%d_%H%M).log 2>&1 &"
