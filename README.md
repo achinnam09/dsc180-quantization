@@ -33,7 +33,6 @@ Run every command in this README from the repository root.
 | Unit tests | `uv run pytest` | nothing | nothing |
 | Data | `uv run python src/inference/pull_cache.py` | model + data download | `kv_snapshots/layer.pt` (~390 MB) |
 | Offline errors | `uv run python src/quantization/main.py` | the Data target | `results/*.csv`, `figures/*.png` |
-| Compare answers | `uv run python src/inference/kivi_generate.py` | model + data download | prints to the terminal |
 | One LongBench prompt | see [below](#one-longbench-prompt) | model + data download | `results/longbench/<run-name>/` |
 | LongBench subset | see [below](#longbench-subset-gpu) | GPU | `results/longbench/<run-name>/` |
 
@@ -67,14 +66,6 @@ Outputs:
 
 Running `main.py` overwrites these files.
 
-### Compare answers
-
-Generates an answer to one prompt with each cache configuration and prints them together with the reference answer:
-
-```bash
-uv run python src/inference/kivi_generate.py --task multifieldqa_en --index 0
-```
-
 ### One LongBench prompt
 
 Reproduces the Qasper table in [Results](#generation-one-qasper-prompt). The two commands differ only in the prefill setting:
@@ -82,11 +73,11 @@ Reproduces the Qasper table in [Results](#generation-one-qasper-prompt). The two
 ```bash
 # Prefill attention reads the quantized cache (default)
 uv run python src/evaluation/run_longbench.py --tasks qasper --n 1 --show \
-    --configs fp16 kivi4 kivi2 token2 channel2 --run-name task3_qasper_quantprefill
+    --configs bf16 kivi4 kivi2 token2 channel2 --run-name task3_qasper_quantprefill
 
 # Prefill attention reads the exact K/V (KIVI paper)
 uv run python src/evaluation/run_longbench.py --tasks qasper --n 1 --show \
-    --configs fp16 kivi4 kivi2 token2 channel2 --run-name task3_qasper_exactprefill --exact-prefill
+    --configs bf16 kivi4 kivi2 token2 channel2 --run-name task3_qasper_exactprefill --exact-prefill
 ```
 
 Each run directory contains `args.json` (settings), `run.log`, `scores.json`, and `<config>/<task>.jsonl` (one prediction per line).
@@ -141,14 +132,14 @@ If the pod has no `~/private`, the setup script uses `~` instead. Pods stop afte
 |---|---|
 | `pull_cache.py` | `LONGBENCH_TASK`, `SAMPLE_INDEX`, `MAX_CONTEXT_TOKENS` (constants at the top) |
 | `main.py` | `BITS`, `GROUP_SIZE`, `RESIDUAL_LENGTH`, `NUM_QUERY_TOKENS` (constants at the top) |
-| `kivi_generate.py` | `MODEL_NAME`, `CONFIGS`; command-line options in `--help` |
+| `kivi_generate.py` | `MODEL_NAME`, `CONFIGS` |
 | `run_longbench.py` | Command-line options in `--help` |
 
 Cache configurations (`CONFIGS` in `kivi_generate.py`), all with `G=32` and `R=128`:
 
 | Name | Keys | Values | Bits |
 |---|---|---|---|
-| `fp16` | not quantized | not quantized | 16 (baseline; the code uses bf16) |
+| `bf16` | not quantized | not quantized | 16 (baseline) |
 | `kivi4` | per channel | per token | 4 |
 | `kivi2` | per channel | per token | 2 |
 | `token2` | per token | per token | 2 |
@@ -161,7 +152,7 @@ Cache configurations (`CONFIGS` in `kivi_generate.py`), all with `G=32` and `R=1
 src/
   inference/
     pull_cache.py         # Run Qwen3-1.7B on a LongBench prompt; save Q/K/V per layer
-    kivi_generate.py      # Load the model/data, build caches, compare answers to one prompt
+    kivi_generate.py      # Model, LongBench loading, cache configs (make_cache)
   quantization/
     quantize.py           # Offline (numpy) per-channel / per-token quantizers
     metrics.py            # Relative-error metrics
@@ -181,7 +172,7 @@ kv_snapshots/             # (gitignored) tensors from pull_cache.py
 
 ## Background
 
-While generating text, a transformer stores the keys (K) and values (V) of all previous tokens so it doesn't have to compute them again. For long contexts this **KV cache** can use more memory than the model weights. Quantizing it to 2 bits cuts the codes to 1/8 of fp16. Counting each group's scale and zero point (fp16, `G=32`), it is about 3 bits per element, or about 5× smaller.
+While generating text, a transformer stores the keys (K) and values (V) of all previous tokens so it doesn't have to compute them again. For long contexts this **KV cache** can use more memory than the model weights. Quantizing it to 2 bits cuts the codes to 1/8 of bf16. Counting each group's scale and zero point (16-bit, `G=32`), it is about 3 bits per element, or about 5× smaller.
 
 KIVI's observation:
 
@@ -256,7 +247,7 @@ Qasper #53, 2,087 input tokens, QA-F1 (0–100) in parentheses. References: "usi
 
 | Config | Quantized prefill | Exact prefill |
 |---|---|---|
-| `fp16` | "yes" (0) | "yes" (0) |
+| `bf16` | "yes" (0) | "yes" (0) |
 | `kivi4` | "yes" (0) | "yes" (0) |
 | `kivi2` | "unanswerable" (100) | "yes" (0) |
 | `token2` | gibberish (0) | "yes", then gibberish (0) |

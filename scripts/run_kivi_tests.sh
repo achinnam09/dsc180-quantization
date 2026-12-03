@@ -13,7 +13,7 @@
 #
 # Options (environment variables):
 #     N=30                              prompts per task (KIVI's 8 tasks -> 8*N prompts)
-#     CONFIGS="fp16 kivi4 kivi2 token2 channel2 tokchan2"   cache configs to compare
+#     CONFIGS="bf16 kivi4 kivi2 token2 channel2 tokchan2"   cache configs to compare
 #     STAGES="pytest smoke quant exact" which stages to run, in order:
 #         pytest  unit tests (should take < 1 min)
 #         smoke   Task 3 again: 1 Qasper prompt, 5 configs (a few minutes)
@@ -35,7 +35,7 @@
 set -uo pipefail  # no -e: a failed stage is recorded and the next stage still runs
 
 N="${N:-30}"
-CONFIGS="${CONFIGS:-fp16 kivi4 kivi2 token2 channel2 tokchan2}"
+CONFIGS="${CONFIGS:-bf16 kivi4 kivi2 token2 channel2 tokchan2}"
 STAGES="${STAGES:-pytest smoke quant exact}"
 KIVI_TASKS="qasper qmsum multi_news trec triviaqa samsum lcc repobench-p"
 
@@ -76,12 +76,12 @@ if has_stage pytest; then
     stage pytest uv run pytest -q
 fi
 if has_stage smoke; then
-    # Mac (MPS) results for this prompt, quantized prefill: fp16 'yes', kivi4 'yes',
+    # Mac (MPS) results for this prompt, quantized prefill: bf16 'yes', kivi4 'yes',
     # kivi2 'unanswerable', token2 gibberish, channel2 rambling. CUDA bf16 numerics
     # differ slightly from MPS, so borderline answers may change; token2 should
-    # still be gibberish and fp16/kivi4 should still agree.
+    # still be gibberish and bf16/kivi4 should still agree.
     stage smoke uv run python src/evaluation/run_longbench.py --tasks qasper --n 1 \
-        --configs fp16 kivi4 kivi2 token2 channel2 --run-name gpu_task3_quantprefill --show
+        --configs bf16 kivi4 kivi2 token2 channel2 --run-name gpu_task3_quantprefill --show
 fi
 if has_stage quant; then
     stage subset_quantprefill uv run python src/evaluation/run_longbench.py --tasks $KIVI_TASKS \
@@ -100,7 +100,7 @@ for run in gpu_task3_quantprefill "subset_n${N}_quantprefill" "subset_n${N}_exac
     [ -d "results/longbench/$run" ] || continue
     echo "--- $run"
     if [ "$run" = gpu_task3_quantprefill ]; then
-        uv run python src/evaluation/run_longbench.py --tasks qasper --configs fp16 kivi4 kivi2 token2 channel2 \
+        uv run python src/evaluation/run_longbench.py --tasks qasper --configs bf16 kivi4 kivi2 token2 channel2 \
             --run-name "$run" --score-only 2>&1 | tail -n +2
     else
         uv run python src/evaluation/run_longbench.py --tasks $KIVI_TASKS --configs $CONFIGS \

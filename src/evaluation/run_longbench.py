@@ -1,4 +1,4 @@
-"""Run LongBench tasks with an fp16 or KIVI-quantized KV cache, then score them.
+"""Run LongBench tasks with a bf16 or KIVI-quantized KV cache, then score them.
 
 Follows the official LongBench v1 protocol (pred.py / eval.py): per-task prompt
 templates and max generation lengths, middle truncation of the prompt to
@@ -164,7 +164,7 @@ def main():
     parser.add_argument("--tasks", nargs="+", default=KIVI_TASKS, choices=list(DATASET2PROMPT))
     parser.add_argument("--n", type=int, default=1, help="prompts per task")
     parser.add_argument("--seed", type=int, default=0, help="which random subset of prompts")
-    parser.add_argument("--configs", nargs="+", default=["fp16", "kivi4", "kivi2", "token2", "channel2", "tokchan2"],
+    parser.add_argument("--configs", nargs="+", default=["bf16", "kivi4", "kivi2", "token2", "channel2", "tokchan2"],
                         choices=list(CONFIGS))
     parser.add_argument("--max-length", type=int, default=4096, help="prompt token limit (KIVI: 4096)")
     parser.add_argument("--exact-prefill", action="store_true",
@@ -178,7 +178,7 @@ def main():
     run_name = args.run_name or f"n{args.n}_{'exactprefill' if args.exact_prefill else 'quantprefill'}"
     out_dir = ROOT / "results" / "longbench" / run_name
     out_dir.mkdir(parents=True, exist_ok=True)
-    # Log to a file as well as the terminal: DSMLP background pods don't keep stdout.
+    # Log to a file as well as the terminal, so a run in the background (e.g. a GPU pod) keeps a record.
     # Handlers go on our own logger only, so other libraries' INFO chatter
     # (e.g. every Hugging Face HTTP request) isn't printed.
     formatter = logging.Formatter("%(asctime)s %(message)s", datefmt="%H:%M:%S")
