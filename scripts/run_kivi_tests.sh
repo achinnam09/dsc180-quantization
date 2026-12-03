@@ -5,7 +5,7 @@
 #
 # Runs on any hardware (CUDA, Apple MPS or CPU); the full subset needs a GPU to
 # finish in hours rather than days. Without a GPU, try a small run first:
-#     N=2 STAGES="pytest quant" bash scripts/run_kivi_tests.sh
+#     N=2 STAGES="pytest exact" bash scripts/run_kivi_tests.sh
 #
 # On a remote GPU machine, from the repo root, in the background (so the run
 # survives a closed terminal):
@@ -20,12 +20,12 @@
 # Options (environment variables):
 #     N=30                              prompts per task (KIVI's 8 tasks -> 8*N prompts)
 #     CONFIGS="bf16 kivi4 kivi2 token2 channel2 tokchan2"   cache configs to compare
-#     STAGES="pytest smoke quant exact" which stages to run, in order:
+#     STAGES="pytest smoke exact quant" which stages to run (always in this order):
 #         pytest  unit tests (should take < 1 min)
 #         smoke   Task 3 again: 1 Qasper prompt, 5 configs (a few minutes)
+#         exact   subset, KIVI paper's setting (exact prefill attention): main result
 #         quant   subset, mentor's setting (prefill attention on the quantized cache)
-#         exact   subset, KIVI paper's setting (exact prefill attention)
-#   e.g.  STAGES="quant" nohup bash scripts/run_kivi_tests.sh > logs/quant.log 2>&1 &
+#   e.g.  STAGES="exact" nohup bash scripts/run_kivi_tests.sh > logs/quant.log 2>&1 &
 #
 # Resuming: the harness writes one line per finished prompt and skips finished
 # prompts on re-run, so after an interruption just run the same command again.
@@ -35,14 +35,14 @@
 # 4096) and at most 45K generated tokens per config (QMSum/MultiNews allow 512
 # each). Rough guess on an Ampere-class GPU: 15-40 min per config, so ~1.5-4 h
 # per prefill setting and ~3-8 h for both. The prefill settings can run
-# separately (STAGES="quant", then STAGES="exact"), e.g. if a pod has a time
+# separately (STAGES="exact", then STAGES="quant"), e.g. if a pod has a time
 # limit. Pre-Ampere GPUs (no bf16) will be much slower.
 
 set -uo pipefail  # no -e: a failed stage is recorded and the next stage still runs
 
 N="${N:-30}"
 CONFIGS="${CONFIGS:-bf16 kivi4 kivi2 token2 channel2 tokchan2}"
-STAGES="${STAGES:-pytest smoke quant exact}"
+STAGES="${STAGES:-pytest smoke exact quant}"
 KIVI_TASKS="qasper qmsum multi_news trec triviaqa samsum lcc repobench-p"
 
 cd "$(dirname "$0")/.." || exit 1
@@ -90,20 +90,21 @@ if has_stage smoke; then
     stage smoke uv run python src/evaluation/run_longbench.py --tasks qasper --n 1 \
         --configs bf16 kivi4 kivi2 token2 channel2 --run-name gpu_task3_quantprefill --show
 fi
-if has_stage quant; then
-    stage subset_quantprefill uv run python src/evaluation/run_longbench.py --tasks $KIVI_TASKS \
-        --n "$N" --configs $CONFIGS --run-name "subset_n${N}_quantprefill"
-fi
+# Exact prefill first: it is the KIVI paper's setting and our main result.
 if has_stage exact; then
     stage subset_exactprefill uv run python src/evaluation/run_longbench.py --tasks $KIVI_TASKS \
         --n "$N" --configs $CONFIGS --run-name "subset_n${N}_exactprefill" --exact-prefill
+fi
+if has_stage quant; then
+    stage subset_quantprefill uv run python src/evaluation/run_longbench.py --tasks $KIVI_TASKS \
+        --n "$N" --configs $CONFIGS --run-name "subset_n${N}_quantprefill"
 fi
 
 echo
 echo "=================================================================="
 echo "[$(date '+%Y-%m-%d %H:%M:%S')] FINAL SCORES (LongBench, 0-100)"
 echo "=================================================================="
-for run in gpu_task3_quantprefill "subset_n${N}_quantprefill" "subset_n${N}_exactprefill"; do
+for run in gpu_task3_quantprefill "subset_n${N}_exactprefill" "subset_n${N}_quantprefill"; do
     [ -d "results/longbench/$run" ] || continue
     echo "--- $run"
     if [ "$run" = gpu_task3_quantprefill ]; then
