@@ -1,0 +1,1465 @@
+08:12:26 model on cuda:0; configs ['bf16', 'kivi4', 'kivi2', 'token2', 'channel2', 'tokchan2']; tasks ['qasper', 'qmsum', 'multi_news', 'trec', 'triviaqa', 'samsum', 'lcc', 'repobench-p']; n=30; max_length=4096; prefill attention quantized (mentor)
+08:12:27 qasper       #6    bf16     score 0.000    0.7s  4108 tokens (truncated)
+08:12:27 qasper       #6    kivi4    score 0.000    0.2s  4108 tokens (truncated)
+08:12:27 qasper       #6    kivi2    score 0.000    0.2s  4108 tokens (truncated)
+08:12:31 qasper       #6    token2   score 0.000    3.6s  4108 tokens (truncated)
+08:12:32 qasper       #6    channel2 score 0.040    1.2s  4108 tokens (truncated)
+08:12:35 qasper       #6    tokchan2 score 0.000    3.1s  4108 tokens (truncated)
+08:12:36 qasper       #9    bf16     score 0.778    0.4s  4108 tokens (truncated)
+08:12:36 qasper       #9    kivi4    score 0.778    0.5s  4108 tokens (truncated)
+08:12:37 qasper       #9    kivi2    score 0.778    0.5s  4108 tokens (truncated)
+08:12:40 qasper       #9    token2   score 0.000    3.5s  4108 tokens (truncated)
+08:12:41 qasper       #9    channel2 score 0.000    1.3s  4108 tokens (truncated)
+08:12:45 qasper       #9    tokchan2 score 0.000    3.1s  4108 tokens (truncated)
+08:12:45 qasper       #13   bf16     score 0.516    0.9s  4108 tokens (truncated)
+08:12:47 qasper       #13   kivi4    score 0.516    1.1s  4108 tokens (truncated)
+08:12:48 qasper       #13   kivi2    score 0.562    1.1s  4108 tokens (truncated)
+08:12:51 qasper       #13   token2   score 0.077    3.6s  4108 tokens (truncated)
+08:12:52 qasper       #13   channel2 score 0.071    0.5s  4108 tokens (truncated)
+08:12:55 qasper       #13   tokchan2 score 0.024    3.1s  4108 tokens (truncated)
+08:12:55 qasper       #19   bf16     score 0.000    0.2s  4108 tokens (truncated)
+08:12:55 qasper       #19   kivi4    score 0.000    0.2s  4108 tokens (truncated)
+08:12:55 qasper       #19   kivi2    score 0.000    0.2s  4108 tokens (truncated)
+08:12:59 qasper       #19   token2   score 0.098    3.5s  4108 tokens (truncated)
+08:13:02 qasper       #19   channel2 score 0.020    2.6s  4108 tokens (truncated)
+08:13:05 qasper       #19   tokchan2 score 0.109    3.1s  4108 tokens (truncated)
+08:13:05 qasper       #37   bf16     score 0.000    0.1s  2763 tokens
+08:13:05 qasper       #37   kivi4    score 0.000    0.2s  2763 tokens
+08:13:06 qasper       #37   kivi2    score 0.583    0.7s  2763 tokens
+08:13:09 qasper       #37   token2   score 0.073    3.5s  2763 tokens
+08:13:10 qasper       #37   channel2 score 0.061    0.7s  2763 tokens
+08:13:13 qasper       #37   tokchan2 score 0.050    3.1s  2763 tokens
+08:13:14 qasper       #42   bf16     score 0.500    0.6s  2739 tokens
+08:13:14 qasper       #42   kivi4    score 0.500    0.7s  2739 tokens
+08:13:15 qasper       #42   kivi2    score 0.327    0.4s  2739 tokens
+08:13:18 qasper       #42   token2   score 0.041    3.4s  2739 tokens
+08:13:20 qasper       #42   channel2 score 0.078    2.2s  2739 tokens
+08:13:24 qasper       #42   tokchan2 score 0.137    3.1s  2739 tokens
+08:13:24 qasper       #49   bf16     score 0.000    0.2s  4108 tokens (truncated)
+08:13:24 qasper       #49   kivi4    score 0.429    0.5s  4108 tokens (truncated)
+08:13:25 qasper       #49   kivi2    score 0.462    0.5s  4108 tokens (truncated)
+08:13:28 qasper       #49   token2   score 0.000    3.6s  4108 tokens (truncated)
+08:13:31 qasper       #49   channel2 score 0.000    2.6s  4108 tokens (truncated)
+08:13:34 qasper       #49   tokchan2 score 0.000    3.1s  4108 tokens (truncated)
+08:13:34 qasper       #50   bf16     score 0.000    0.2s  3632 tokens
+08:13:34 qasper       #50   kivi4    score 0.000    0.2s  3632 tokens
+08:13:35 qasper       #50   kivi2    score 0.000    0.4s  3632 tokens
+08:13:38 qasper       #50   token2   score 0.000    3.5s  3632 tokens
+08:13:41 qasper       #50   channel2 score 0.000    2.6s  3632 tokens
+08:13:44 qasper       #50   tokchan2 score 0.000    3.1s  3632 tokens
+08:13:44 qasper       #53   bf16     score 0.000    0.1s  2087 tokens
+08:13:44 qasper       #53   kivi4    score 0.000    0.1s  2087 tokens
+08:13:45 qasper       #53   kivi2    score 0.000    0.8s  2087 tokens
+08:13:48 qasper       #53   token2   score 0.000    3.5s  2087 tokens
+08:13:48 qasper       #53   channel2 score 0.000    0.1s  2087 tokens
+08:13:51 qasper       #53   tokchan2 score 0.000    3.1s  2087 tokens
+08:13:52 qasper       #54   bf16     score 0.000    0.3s  4108 tokens (truncated)
+08:13:52 qasper       #54   kivi4    score 0.000    0.4s  4108 tokens (truncated)
+08:13:53 qasper       #54   kivi2    score 0.316    0.6s  4108 tokens (truncated)
+08:13:56 qasper       #54   token2   score 0.000    3.5s  4108 tokens (truncated)
+08:13:59 qasper       #54   channel2 score 0.000    2.5s  4108 tokens (truncated)
+08:14:02 qasper       #54   tokchan2 score 0.000    3.1s  4108 tokens (truncated)
+08:14:02 qasper       #59   bf16     score 0.000    0.1s  3163 tokens
+08:14:02 qasper       #59   kivi4    score 0.000    0.1s  3163 tokens
+08:14:02 qasper       #59   kivi2    score 0.000    0.1s  3163 tokens
+08:14:06 qasper       #59   token2   score 0.000    3.5s  3163 tokens
+08:14:08 qasper       #59   channel2 score 0.023    2.5s  3163 tokens
+08:14:11 qasper       #59   tokchan2 score 0.000    3.0s  3163 tokens
+08:14:12 qasper       #60   bf16     score 0.000    0.2s  3755 tokens
+08:14:12 qasper       #60   kivi4    score 0.000    0.2s  3755 tokens
+08:14:12 qasper       #60   kivi2    score 0.205    0.7s  3755 tokens
+08:14:16 qasper       #60   token2   score 0.076    3.5s  3755 tokens
+08:14:19 qasper       #60   channel2 score 0.000    2.5s  3755 tokens
+08:14:22 qasper       #60   tokchan2 score 0.058    3.1s  3755 tokens
+08:14:22 qasper       #70   bf16     score 1.000    0.2s  4108 tokens (truncated)
+08:14:22 qasper       #70   kivi4    score 1.000    0.2s  4108 tokens (truncated)
+08:14:22 qasper       #70   kivi2    score 1.000    0.2s  4108 tokens (truncated)
+08:14:26 qasper       #70   token2   score 0.000    3.6s  4108 tokens (truncated)
+08:14:27 qasper       #70   channel2 score 0.000    1.0s  4108 tokens (truncated)
+08:14:30 qasper       #70   tokchan2 score 0.000    3.1s  4108 tokens (truncated)
+08:14:30 qasper       #72   bf16     score 0.000    0.2s  4108 tokens (truncated)
+08:14:30 qasper       #72   kivi4    score 0.000    0.2s  4108 tokens (truncated)
+08:14:31 qasper       #72   kivi2    score 0.050    0.4s  4108 tokens (truncated)
+08:14:34 qasper       #72   token2   score 0.000    3.6s  4108 tokens (truncated)
+08:14:36 qasper       #72   channel2 score 0.027    1.6s  4108 tokens (truncated)
+08:14:39 qasper       #72   tokchan2 score 0.014    3.1s  4108 tokens (truncated)
+08:14:39 qasper       #79   bf16     score 0.000    0.2s  3871 tokens
+08:14:40 qasper       #79   kivi4    score 0.000    0.2s  3871 tokens
+08:14:41 qasper       #79   kivi2    score 0.087    1.6s  3871 tokens
+08:14:45 qasper       #79   token2   score 0.000    3.6s  3871 tokens
+08:14:47 qasper       #79   channel2 score 0.000    2.6s  3871 tokens
+08:14:51 qasper       #79   tokchan2 score 0.000    3.1s  3871 tokens
+08:14:51 qasper       #87   bf16     score 0.000    0.2s  4108 tokens (truncated)
+08:14:51 qasper       #87   kivi4    score 0.000    0.2s  4108 tokens (truncated)
+08:14:51 qasper       #87   kivi2    score 0.000    0.2s  4108 tokens (truncated)
+08:14:55 qasper       #87   token2   score 0.000    3.6s  4108 tokens (truncated)
+08:14:56 qasper       #87   channel2 score 0.023    1.7s  4108 tokens (truncated)
+08:15:00 qasper       #87   tokchan2 score 0.018    3.2s  4108 tokens (truncated)
+08:15:00 qasper       #94   bf16     score 0.000    0.2s  4108 tokens (truncated)
+08:15:00 qasper       #94   kivi4    score 0.000    0.2s  4108 tokens (truncated)
+08:15:00 qasper       #94   kivi2    score 0.000    0.2s  4108 tokens (truncated)
+08:15:04 qasper       #94   token2   score 0.000    3.6s  4108 tokens (truncated)
+08:15:06 qasper       #94   channel2 score 0.024    2.6s  4108 tokens (truncated)
+08:15:10 qasper       #94   tokchan2 score 0.000    3.1s  4108 tokens (truncated)
+08:15:10 qasper       #99   bf16     score 0.000    0.2s  3339 tokens
+08:15:10 qasper       #99   kivi4    score 0.000    0.2s  3339 tokens
+08:15:11 qasper       #99   kivi2    score 0.348    0.8s  3339 tokens
+08:15:14 qasper       #99   token2   score 0.043    3.6s  3339 tokens
+08:15:15 qasper       #99   channel2 score 0.000    0.3s  3339 tokens
+08:15:18 qasper       #99   tokchan2 score 0.024    3.2s  3339 tokens
+08:15:18 qasper       #110  bf16     score 0.000    0.2s  4108 tokens (truncated)
+08:15:19 qasper       #110  kivi4    score 0.462    0.8s  4108 tokens (truncated)
+08:15:20 qasper       #110  kivi2    score 0.391    0.9s  4108 tokens (truncated)
+08:15:23 qasper       #110  token2   score 0.027    3.6s  4108 tokens (truncated)
+08:15:25 qasper       #110  channel2 score 0.000    1.6s  4108 tokens (truncated)
+08:15:28 qasper       #110  tokchan2 score 0.041    3.2s  4108 tokens (truncated)
+08:15:28 qasper       #115  bf16     score 1.000    0.2s  3753 tokens
+08:15:28 qasper       #115  kivi4    score 1.000    0.2s  3753 tokens
+08:15:29 qasper       #115  kivi2    score 0.000    0.5s  3753 tokens
+08:15:32 qasper       #115  token2   score 0.000    3.6s  3753 tokens
+08:15:35 qasper       #115  channel2 score 0.000    2.6s  3753 tokens
+08:15:38 qasper       #115  tokchan2 score 0.000    3.2s  3753 tokens
+08:15:38 qasper       #119  bf16     score 0.000    0.2s  4108 tokens (truncated)
+08:15:39 qasper       #119  kivi4    score 0.000    0.2s  4108 tokens (truncated)
+08:15:39 qasper       #119  kivi2    score 0.000    0.2s  4108 tokens (truncated)
+08:15:42 qasper       #119  token2   score 0.000    3.6s  4108 tokens (truncated)
+08:15:43 qasper       #119  channel2 score 0.000    0.7s  4108 tokens (truncated)
+08:15:46 qasper       #119  tokchan2 score 0.000    3.1s  4108 tokens (truncated)
+08:15:46 qasper       #123  bf16     score 0.000    0.2s  4108 tokens (truncated)
+08:15:47 qasper       #123  kivi4    score 0.000    0.2s  4108 tokens (truncated)
+08:15:47 qasper       #123  kivi2    score 0.308    0.7s  4108 tokens (truncated)
+08:15:51 qasper       #123  token2   score 0.041    3.5s  4108 tokens (truncated)
+08:15:54 qasper       #123  channel2 score 0.082    2.7s  4108 tokens (truncated)
+08:15:57 qasper       #123  tokchan2 score 0.118    3.1s  4108 tokens (truncated)
+08:15:57 qasper       #128  bf16     score 0.000    0.2s  4108 tokens (truncated)
+08:15:57 qasper       #128  kivi4    score 0.000    0.2s  4108 tokens (truncated)
+08:15:58 qasper       #128  kivi2    score 0.000    0.6s  4108 tokens (truncated)
+08:16:01 qasper       #128  token2   score 0.038    3.5s  4108 tokens (truncated)
+08:16:04 qasper       #128  channel2 score 0.051    2.5s  4108 tokens (truncated)
+08:16:07 qasper       #128  tokchan2 score 0.066    3.2s  4108 tokens (truncated)
+08:16:07 qasper       #137  bf16     score 0.800    0.3s  2776 tokens
+08:16:07 qasper       #137  kivi4    score 0.800    0.3s  2776 tokens
+08:16:09 qasper       #137  kivi2    score 0.154    1.3s  2776 tokens
+08:16:12 qasper       #137  token2   score 0.000    3.5s  2776 tokens
+08:16:13 qasper       #137  channel2 score 0.000    1.0s  2776 tokens
+08:16:16 qasper       #137  tokchan2 score 0.000    3.0s  2776 tokens
+08:16:17 qasper       #149  bf16     score 0.100    0.4s  3073 tokens
+08:16:17 qasper       #149  kivi4    score 0.062    0.3s  3073 tokens
+08:16:17 qasper       #149  kivi2    score 0.069    0.2s  3073 tokens
+08:16:21 qasper       #149  token2   score 0.000    3.5s  3073 tokens
+08:16:23 qasper       #149  channel2 score 0.000    2.6s  3073 tokens
+08:16:27 qasper       #149  tokchan2 score 0.000    3.1s  3073 tokens
+08:16:27 qasper       #156  bf16     score 0.000    0.2s  3911 tokens
+08:16:27 qasper       #156  kivi4    score 0.000    0.2s  3911 tokens
+08:16:28 qasper       #156  kivi2    score 0.821    1.1s  3911 tokens
+08:16:32 qasper       #156  token2   score 0.018    3.6s  3911 tokens
+08:16:32 qasper       #156  channel2 score 0.000    0.2s  3911 tokens
+08:16:35 qasper       #156  tokchan2 score 0.029    3.1s  3911 tokens
+08:16:35 qasper       #164  bf16     score 0.000    0.1s  2951 tokens
+08:16:35 qasper       #164  kivi4    score 0.143    0.1s  2951 tokens
+08:16:35 qasper       #164  kivi2    score 0.143    0.1s  2951 tokens
+08:16:39 qasper       #164  token2   score 0.073    3.6s  2951 tokens
+08:16:41 qasper       #164  channel2 score 0.110    2.5s  2951 tokens
+08:16:44 qasper       #164  tokchan2 score 0.066    3.1s  2951 tokens
+08:16:45 qasper       #168  bf16     score 0.490    0.7s  4108 tokens (truncated)
+08:16:45 qasper       #168  kivi4    score 0.000    0.2s  4108 tokens (truncated)
+08:16:46 qasper       #168  kivi2    score 0.478    0.7s  4108 tokens (truncated)
+08:16:50 qasper       #168  token2   score 0.130    3.5s  4108 tokens (truncated)
+08:16:51 qasper       #168  channel2 score 0.130    1.8s  4108 tokens (truncated)
+08:16:55 qasper       #168  tokchan2 score 0.067    3.2s  4108 tokens (truncated)
+08:16:55 qasper       #172  bf16     score 1.000    0.1s  3237 tokens
+08:16:55 qasper       #172  kivi4    score 1.000    0.1s  3237 tokens
+08:16:55 qasper       #172  kivi2    score 0.400    0.3s  3237 tokens
+08:16:59 qasper       #172  token2   score 0.000    3.5s  3237 tokens
+08:17:01 qasper       #172  channel2 score 0.000    2.6s  3237 tokens
+08:17:04 qasper       #172  tokchan2 score 0.000    3.1s  3237 tokens
+08:17:05 qasper       #184  bf16     score 0.000    0.2s  4108 tokens (truncated)
+08:17:05 qasper       #184  kivi4    score 0.000    0.2s  4108 tokens (truncated)
+08:17:05 qasper       #184  kivi2    score 0.143    0.5s  4108 tokens (truncated)
+08:17:09 qasper       #184  token2   score 0.000    3.6s  4108 tokens (truncated)
+08:17:10 qasper       #184  channel2 score 0.000    0.8s  4108 tokens (truncated)
+08:17:13 qasper       #184  tokchan2 score 0.000    3.1s  4108 tokens (truncated)
+08:17:16 qmsum        #0    bf16     score 0.194    2.3s  4108 tokens (truncated)
+08:17:19 qmsum        #0    kivi4    score 0.145    3.0s  4108 tokens (truncated)
+08:17:22 qmsum        #0    kivi2    score 0.167    3.1s  4108 tokens (truncated)
+08:17:36 qmsum        #0    token2   score 0.121   13.9s  4108 tokens (truncated)
+08:17:46 qmsum        #0    channel2 score 0.139   10.0s  4108 tokens (truncated)
+08:17:58 qmsum        #0    tokchan2 score 0.103   12.1s  4108 tokens (truncated)
+08:18:00 qmsum        #3    bf16     score 0.190    2.1s  4108 tokens (truncated)
+08:18:04 qmsum        #3    kivi4    score 0.185    3.9s  4108 tokens (truncated)
+08:18:06 qmsum        #3    kivi2    score 0.145    2.5s  4108 tokens (truncated)
+08:18:20 qmsum        #3    token2   score 0.000   13.9s  4108 tokens (truncated)
+08:18:31 qmsum        #3    channel2 score 0.229   10.2s  4108 tokens (truncated)
+08:18:43 qmsum        #3    tokchan2 score 0.071   12.3s  4108 tokens (truncated)
+08:18:44 qmsum        #13   bf16     score 0.263    1.4s  4108 tokens (truncated)
+08:18:47 qmsum        #13   kivi4    score 0.241    2.5s  4108 tokens (truncated)
+08:18:48 qmsum        #13   kivi2    score 0.268    1.6s  4108 tokens (truncated)
+08:19:02 qmsum        #13   token2   score 0.066   14.0s  4108 tokens (truncated)
+08:19:13 qmsum        #13   channel2 score 0.029   10.1s  4108 tokens (truncated)
+08:19:25 qmsum        #13   tokchan2 score 0.066   12.3s  4108 tokens (truncated)
+08:19:28 qmsum        #14   bf16     score 0.255    2.6s  4108 tokens (truncated)
+08:19:31 qmsum        #14   kivi4    score 0.260    3.2s  4108 tokens (truncated)
+08:19:34 qmsum        #14   kivi2    score 0.236    2.9s  4108 tokens (truncated)
+08:19:48 qmsum        #14   token2   score 0.111   14.0s  4108 tokens (truncated)
+08:19:58 qmsum        #14   channel2 score 0.088   10.1s  4108 tokens (truncated)
+08:20:10 qmsum        #14   tokchan2 score 0.113   12.4s  4108 tokens (truncated)
+08:20:13 qmsum        #20   bf16     score 0.239    2.6s  4108 tokens (truncated)
+08:20:16 qmsum        #20   kivi4    score 0.258    3.5s  4108 tokens (truncated)
+08:20:20 qmsum        #20   kivi2    score 0.194    3.4s  4108 tokens (truncated)
+08:20:34 qmsum        #20   token2   score 0.143   14.1s  4108 tokens (truncated)
+08:20:44 qmsum        #20   channel2 score 0.092   10.2s  4108 tokens (truncated)
+08:20:56 qmsum        #20   tokchan2 score 0.154   12.3s  4108 tokens (truncated)
+08:20:58 qmsum        #39   bf16     score 0.174    1.8s  4108 tokens (truncated)
+08:21:01 qmsum        #39   kivi4    score 0.182    2.8s  4108 tokens (truncated)
+08:21:04 qmsum        #39   kivi2    score 0.101    2.6s  4108 tokens (truncated)
+08:21:18 qmsum        #39   token2   score 0.113   14.3s  4108 tokens (truncated)
+08:21:19 qmsum        #39   channel2 score 0.056    1.3s  4108 tokens (truncated)
+08:21:32 qmsum        #39   tokchan2 score 0.056   12.5s  4108 tokens (truncated)
+08:21:33 qmsum        #40   bf16     score 0.226    1.7s  4108 tokens (truncated)
+08:21:36 qmsum        #40   kivi4    score 0.142    3.0s  4108 tokens (truncated)
+08:21:39 qmsum        #40   kivi2    score 0.192    2.6s  4108 tokens (truncated)
+08:21:53 qmsum        #40   token2   score 0.091   14.3s  4108 tokens (truncated)
+08:21:55 qmsum        #40   channel2 score 0.158    1.1s  4108 tokens (truncated)
+08:22:07 qmsum        #40   tokchan2 score 0.152   12.5s  4108 tokens (truncated)
+08:22:09 qmsum        #42   bf16     score 0.198    1.9s  2644 tokens
+08:22:12 qmsum        #42   kivi4    score 0.198    2.7s  2644 tokens
+08:22:16 qmsum        #42   kivi2    score 0.183    4.3s  2644 tokens
+08:22:30 qmsum        #42   token2   score 0.159   14.1s  2644 tokens
+08:22:30 qmsum        #42   channel2 score 0.000    0.2s  2644 tokens
+08:22:43 qmsum        #42   tokchan2 score 0.101   12.3s  2644 tokens
+08:22:46 qmsum        #50   bf16     score 0.217    3.2s  4108 tokens (truncated)
+08:22:49 qmsum        #50   kivi4    score 0.242    2.9s  4108 tokens (truncated)
+08:22:52 qmsum        #50   kivi2    score 0.213    2.9s  4108 tokens (truncated)
+08:23:06 qmsum        #50   token2   score 0.167   14.2s  4108 tokens (truncated)
+08:23:16 qmsum        #50   channel2 score 0.234   10.1s  4108 tokens (truncated)
+08:23:28 qmsum        #50   tokchan2 score 0.074   12.3s  4108 tokens (truncated)
+08:23:30 qmsum        #64   bf16     score 0.161    1.9s  4108 tokens (truncated)
+08:23:34 qmsum        #64   kivi4    score 0.174    3.4s  4108 tokens (truncated)
+08:23:36 qmsum        #64   kivi2    score 0.189    2.3s  4108 tokens (truncated)
+08:23:50 qmsum        #64   token2   score 0.150   14.3s  4108 tokens (truncated)
+08:24:01 qmsum        #64   channel2 score 0.180   10.3s  4108 tokens (truncated)
+08:24:13 qmsum        #64   tokchan2 score 0.128   12.5s  4108 tokens (truncated)
+08:24:14 qmsum        #76   bf16     score 0.250    1.2s  4108 tokens (truncated)
+08:24:16 qmsum        #76   kivi4    score 0.204    1.9s  4108 tokens (truncated)
+08:24:18 qmsum        #76   kivi2    score 0.188    2.0s  4108 tokens (truncated)
+08:24:33 qmsum        #76   token2   score 0.150   14.5s  4108 tokens (truncated)
+08:24:43 qmsum        #76   channel2 score 0.060   10.4s  4108 tokens (truncated)
+08:24:56 qmsum        #76   tokchan2 score 0.139   12.7s  4108 tokens (truncated)
+08:24:59 qmsum        #80   bf16     score 0.205    2.8s  4108 tokens (truncated)
+08:25:02 qmsum        #80   kivi4    score 0.168    3.6s  4108 tokens (truncated)
+08:25:06 qmsum        #80   kivi2    score 0.144    3.3s  4108 tokens (truncated)
+08:25:20 qmsum        #80   token2   score 0.024   14.2s  4108 tokens (truncated)
+08:25:30 qmsum        #80   channel2 score 0.022   10.4s  4108 tokens (truncated)
+08:25:43 qmsum        #80   tokchan2 score 0.071   12.4s  4108 tokens (truncated)
+08:25:45 qmsum        #81   bf16     score 0.168    1.8s  4108 tokens (truncated)
+08:25:47 qmsum        #81   kivi4    score 0.237    2.7s  4108 tokens (truncated)
+08:25:50 qmsum        #81   kivi2    score 0.240    3.3s  4108 tokens (truncated)
+08:26:05 qmsum        #81   token2   score 0.147   14.3s  4108 tokens (truncated)
+08:26:15 qmsum        #81   channel2 score 0.215   10.2s  4108 tokens (truncated)
+08:26:27 qmsum        #81   tokchan2 score 0.211   12.5s  4108 tokens (truncated)
+08:26:30 qmsum        #86   bf16     score 0.219    2.2s  4108 tokens (truncated)
+08:26:33 qmsum        #86   kivi4    score 0.240    2.8s  4108 tokens (truncated)
+08:26:36 qmsum        #86   kivi2    score 0.241    3.8s  4108 tokens (truncated)
+08:26:51 qmsum        #86   token2   score 0.083   14.1s  4108 tokens (truncated)
+08:27:01 qmsum        #86   channel2 score 0.133   10.3s  4108 tokens (truncated)
+08:27:13 qmsum        #86   tokchan2 score 0.043   12.4s  4108 tokens (truncated)
+08:27:17 qmsum        #95   bf16     score 0.224    3.2s  4108 tokens (truncated)
+08:27:19 qmsum        #95   kivi4    score 0.203    2.3s  4108 tokens (truncated)
+08:27:22 qmsum        #95   kivi2    score 0.209    3.6s  4108 tokens (truncated)
+08:27:37 qmsum        #95   token2   score 0.076   14.1s  4108 tokens (truncated)
+08:27:38 qmsum        #95   channel2 score 0.205    1.5s  4108 tokens (truncated)
+08:27:51 qmsum        #95   tokchan2 score 0.077   12.5s  4108 tokens (truncated)
+08:27:53 qmsum        #105  bf16     score 0.208    2.6s  4108 tokens (truncated)
+08:27:57 qmsum        #105  kivi4    score 0.224    3.2s  4108 tokens (truncated)
+08:28:00 qmsum        #105  kivi2    score 0.232    3.7s  4108 tokens (truncated)
+08:28:15 qmsum        #105  token2   score 0.033   14.3s  4108 tokens (truncated)
+08:28:25 qmsum        #105  channel2 score 0.179   10.3s  4108 tokens (truncated)
+08:28:37 qmsum        #105  tokchan2 score 0.065   12.4s  4108 tokens (truncated)
+08:28:40 qmsum        #113  bf16     score 0.176    2.5s  4108 tokens (truncated)
+08:28:43 qmsum        #113  kivi4    score 0.175    2.7s  4108 tokens (truncated)
+08:28:46 qmsum        #113  kivi2    score 0.222    3.1s  4108 tokens (truncated)
+08:29:00 qmsum        #113  token2   score 0.051   14.5s  4108 tokens (truncated)
+08:29:01 qmsum        #113  channel2 score 0.068    0.5s  4108 tokens (truncated)
+08:29:13 qmsum        #113  tokchan2 score 0.064   12.5s  4108 tokens (truncated)
+08:29:15 qmsum        #116  bf16     score 0.211    2.2s  4108 tokens (truncated)
+08:29:18 qmsum        #116  kivi4    score 0.204    2.2s  4108 tokens (truncated)
+08:29:20 qmsum        #116  kivi2    score 0.288    2.6s  4108 tokens (truncated)
+08:29:34 qmsum        #116  token2   score 0.143   14.1s  4108 tokens (truncated)
+08:29:45 qmsum        #116  channel2 score 0.031   10.3s  4108 tokens (truncated)
+08:29:57 qmsum        #116  tokchan2 score 0.063   12.5s  4108 tokens (truncated)
+08:29:59 qmsum        #117  bf16     score 0.305    2.1s  4108 tokens (truncated)
+08:30:01 qmsum        #117  kivi4    score 0.244    2.2s  4108 tokens (truncated)
+08:30:04 qmsum        #117  kivi2    score 0.360    2.3s  4108 tokens (truncated)
+08:30:18 qmsum        #117  token2   score 0.190   14.4s  4108 tokens (truncated)
+08:30:29 qmsum        #117  channel2 score 0.214   10.7s  4108 tokens (truncated)
+08:30:42 qmsum        #117  tokchan2 score 0.196   12.7s  4108 tokens (truncated)
+08:30:45 qmsum        #120  bf16     score 0.241    3.0s  4108 tokens (truncated)
+08:30:48 qmsum        #120  kivi4    score 0.198    3.9s  4108 tokens (truncated)
+08:30:57 qmsum        #120  kivi2    score 0.164    8.7s  4108 tokens (truncated)
+08:31:12 qmsum        #120  token2   score 0.121   14.5s  4108 tokens (truncated)
+08:31:22 qmsum        #120  channel2 score 0.111   10.4s  4108 tokens (truncated)
+08:31:35 qmsum        #120  tokchan2 score 0.141   12.5s  4108 tokens (truncated)
+08:31:37 qmsum        #123  bf16     score 0.228    1.9s  4108 tokens (truncated)
+08:31:40 qmsum        #123  kivi4    score 0.198    2.9s  4108 tokens (truncated)
+08:31:43 qmsum        #123  kivi2    score 0.214    2.9s  4108 tokens (truncated)
+08:31:57 qmsum        #123  token2   score 0.081   14.1s  4108 tokens (truncated)
+08:32:07 qmsum        #123  channel2 score 0.186   10.4s  4108 tokens (truncated)
+08:32:20 qmsum        #123  tokchan2 score 0.111   12.5s  4108 tokens (truncated)
+08:32:22 qmsum        #130  bf16     score 0.228    2.6s  4108 tokens (truncated)
+08:32:25 qmsum        #130  kivi4    score 0.188    2.5s  4108 tokens (truncated)
+08:32:27 qmsum        #130  kivi2    score 0.209    2.6s  4108 tokens (truncated)
+08:32:42 qmsum        #130  token2   score 0.037   14.2s  4108 tokens (truncated)
+08:32:52 qmsum        #130  channel2 score 0.000   10.3s  4108 tokens (truncated)
+08:33:04 qmsum        #130  tokchan2 score 0.070   12.5s  4108 tokens (truncated)
+08:33:07 qmsum        #137  bf16     score 0.172    2.9s  4108 tokens (truncated)
+08:33:11 qmsum        #137  kivi4    score 0.157    3.3s  4108 tokens (truncated)
+08:33:14 qmsum        #137  kivi2    score 0.168    3.1s  4108 tokens (truncated)
+08:33:28 qmsum        #137  token2   score 0.048   14.5s  4108 tokens (truncated)
+08:33:38 qmsum        #137  channel2 score 0.000   10.2s  4108 tokens (truncated)
+08:33:51 qmsum        #137  tokchan2 score 0.048   12.5s  4108 tokens (truncated)
+08:33:53 qmsum        #139  bf16     score 0.136    2.4s  4108 tokens (truncated)
+08:33:57 qmsum        #139  kivi4    score 0.082    3.3s  4108 tokens (truncated)
+08:33:59 qmsum        #139  kivi2    score 0.093    2.3s  4108 tokens (truncated)
+08:34:13 qmsum        #139  token2   score 0.074   14.4s  4108 tokens (truncated)
+08:34:24 qmsum        #139  channel2 score 0.034   10.3s  4108 tokens (truncated)
+08:34:36 qmsum        #139  tokchan2 score 0.109   12.6s  4108 tokens (truncated)
+08:34:39 qmsum        #140  bf16     score 0.172    2.5s  4108 tokens (truncated)
+08:34:42 qmsum        #140  kivi4    score 0.226    3.1s  4108 tokens (truncated)
+08:34:44 qmsum        #140  kivi2    score 0.198    1.8s  4108 tokens (truncated)
+08:34:58 qmsum        #140  token2   score 0.105   14.2s  4108 tokens (truncated)
+08:35:08 qmsum        #140  channel2 score 0.154   10.3s  4108 tokens (truncated)
+08:35:21 qmsum        #140  tokchan2 score 0.129   12.3s  4108 tokens (truncated)
+08:35:23 qmsum        #159  bf16     score 0.212    2.2s  4108 tokens (truncated)
+08:35:27 qmsum        #159  kivi4    score 0.228    4.0s  4108 tokens (truncated)
+08:35:30 qmsum        #159  kivi2    score 0.278    3.5s  4108 tokens (truncated)
+08:35:45 qmsum        #159  token2   score 0.154   14.4s  4108 tokens (truncated)
+08:35:55 qmsum        #159  channel2 score 0.174   10.3s  4108 tokens (truncated)
+08:36:07 qmsum        #159  tokchan2 score 0.157   12.5s  4108 tokens (truncated)
+08:36:10 qmsum        #164  bf16     score 0.276    2.9s  4108 tokens (truncated)
+08:36:14 qmsum        #164  kivi4    score 0.237    3.3s  4108 tokens (truncated)
+08:36:17 qmsum        #164  kivi2    score 0.200    3.2s  4108 tokens (truncated)
+08:36:31 qmsum        #164  token2   score 0.098   14.4s  4108 tokens (truncated)
+08:36:42 qmsum        #164  channel2 score 0.156   10.4s  4108 tokens (truncated)
+08:36:54 qmsum        #164  tokchan2 score 0.122   12.5s  4108 tokens (truncated)
+08:36:57 qmsum        #176  bf16     score 0.293    2.2s  4108 tokens (truncated)
+08:36:58 qmsum        #176  kivi4    score 0.323    1.8s  4108 tokens (truncated)
+08:37:00 qmsum        #176  kivi2    score 0.292    1.5s  4108 tokens (truncated)
+08:37:14 qmsum        #176  token2   score 0.070   14.4s  4108 tokens (truncated)
+08:37:15 qmsum        #176  channel2 score 0.108    0.7s  4108 tokens (truncated)
+08:37:28 qmsum        #176  tokchan2 score 0.119   12.7s  4108 tokens (truncated)
+08:37:31 qmsum        #182  bf16     score 0.151    2.8s  4108 tokens (truncated)
+08:37:34 qmsum        #182  kivi4    score 0.195    3.1s  4108 tokens (truncated)
+08:37:38 qmsum        #182  kivi2    score 0.237    4.5s  4108 tokens (truncated)
+08:37:52 qmsum        #182  token2   score 0.170   14.2s  4108 tokens (truncated)
+08:38:03 qmsum        #182  channel2 score 0.038   10.3s  4108 tokens (truncated)
+08:38:15 qmsum        #182  tokchan2 score 0.250   12.4s  4108 tokens (truncated)
+08:38:17 qmsum        #191  bf16     score 0.132    2.2s  4108 tokens (truncated)
+08:38:20 qmsum        #191  kivi4    score 0.157    3.0s  4108 tokens (truncated)
+08:38:23 qmsum        #191  kivi2    score 0.097    2.6s  4108 tokens (truncated)
+08:38:37 qmsum        #191  token2   score 0.128   14.2s  4108 tokens (truncated)
+08:38:47 qmsum        #191  channel2 score 0.136   10.3s  4108 tokens (truncated)
+08:39:00 qmsum        #191  tokchan2 score 0.087   12.4s  4108 tokens (truncated)
+08:39:10 multi_news   #6    bf16     score 0.291    9.4s  2891 tokens
+08:39:21 multi_news   #6    kivi4    score 0.299   11.0s  2891 tokens
+08:39:31 multi_news   #6    kivi2    score 0.289   10.1s  2891 tokens
+08:39:45 multi_news   #6    token2   score 0.107   14.0s  2891 tokens
+08:39:55 multi_news   #6    channel2 score 0.151   10.1s  2891 tokens
+08:40:08 multi_news   #6    tokchan2 score 0.135   12.3s  2891 tokens
+08:40:16 multi_news   #15   bf16     score 0.179    8.0s  4108 tokens (truncated)
+08:40:24 multi_news   #15   kivi4    score 0.191    8.8s  4108 tokens (truncated)
+08:40:35 multi_news   #15   kivi2    score 0.211   10.9s  4108 tokens (truncated)
+08:40:49 multi_news   #15   token2   score 0.054   14.0s  4108 tokens (truncated)
+08:41:00 multi_news   #15   channel2 score 0.107   10.2s  4108 tokens (truncated)
+08:41:12 multi_news   #15   tokchan2 score 0.033   12.6s  4108 tokens (truncated)
+08:41:19 multi_news   #19   bf16     score 0.232    6.7s  4108 tokens (truncated)
+08:41:30 multi_news   #19   kivi4    score 0.254   10.5s  4108 tokens (truncated)
+08:41:42 multi_news   #19   kivi2    score 0.190   11.9s  4108 tokens (truncated)
+08:41:56 multi_news   #19   token2   score 0.037   14.4s  4108 tokens (truncated)
+08:42:07 multi_news   #19   channel2 score 0.085   10.5s  4108 tokens (truncated)
+08:42:19 multi_news   #19   tokchan2 score 0.094   12.5s  4108 tokens (truncated)
+08:42:29 multi_news   #23   bf16     score 0.198   10.2s  1905 tokens
+08:42:40 multi_news   #23   kivi4    score 0.238   11.1s  1905 tokens
+08:42:53 multi_news   #23   kivi2    score 0.190   12.4s  1905 tokens
+08:43:07 multi_news   #23   token2   score 0.106   14.2s  1905 tokens
+08:43:17 multi_news   #23   channel2 score 0.124   10.2s  1905 tokens
+08:43:30 multi_news   #23   tokchan2 score 0.074   12.3s  1905 tokens
+08:43:40 multi_news   #40   bf16     score 0.216    9.8s  3088 tokens
+08:43:52 multi_news   #40   kivi4    score 0.216   12.4s  3088 tokens
+08:44:04 multi_news   #40   kivi2    score 0.199   11.4s  3088 tokens
+08:44:18 multi_news   #40   token2   score 0.066   14.3s  3088 tokens
+08:44:28 multi_news   #40   channel2 score 0.096   10.2s  3088 tokens
+08:44:40 multi_news   #40   tokchan2 score 0.062   12.2s  3088 tokens
+08:44:48 multi_news   #42   bf16     score 0.278    7.9s  4108 tokens (truncated)
+08:45:01 multi_news   #42   kivi4    score 0.271   12.2s  4108 tokens (truncated)
+08:45:13 multi_news   #42   kivi2    score 0.268   12.3s  4108 tokens (truncated)
+08:45:27 multi_news   #42   token2   score 0.130   13.9s  4108 tokens (truncated)
+08:45:28 multi_news   #42   channel2 score 0.000    0.8s  4108 tokens (truncated)
+08:45:40 multi_news   #42   tokchan2 score 0.034   12.4s  4108 tokens (truncated)
+08:45:49 multi_news   #44   bf16     score 0.284    8.5s  4108 tokens (truncated)
+08:45:58 multi_news   #44   kivi4    score 0.235    9.1s  4108 tokens (truncated)
+08:46:10 multi_news   #44   kivi2    score 0.240   12.4s  4108 tokens (truncated)
+08:46:25 multi_news   #44   token2   score 0.069   14.4s  4108 tokens (truncated)
+08:46:35 multi_news   #44   channel2 score 0.090   10.4s  4108 tokens (truncated)
+08:46:48 multi_news   #44   tokchan2 score 0.050   12.5s  4108 tokens (truncated)
+08:46:56 multi_news   #54   bf16     score 0.262    8.7s  2404 tokens
+08:47:09 multi_news   #54   kivi4    score 0.303   12.4s  2404 tokens
+08:47:21 multi_news   #54   kivi2    score 0.265   12.6s  2404 tokens
+08:47:36 multi_news   #54   token2   score 0.062   14.4s  2404 tokens
+08:47:46 multi_news   #54   channel2 score 0.216   10.2s  2404 tokens
+08:47:59 multi_news   #54   tokchan2 score 0.032   12.5s  2404 tokens
+08:48:09 multi_news   #57   bf16     score 0.279   10.0s  2438 tokens
+08:48:21 multi_news   #57   kivi4    score 0.352   12.2s  2438 tokens
+08:48:31 multi_news   #57   kivi2    score 0.283   10.1s  2438 tokens
+08:48:45 multi_news   #57   token2   score 0.108   13.8s  2438 tokens
+08:48:55 multi_news   #57   channel2 score 0.128    9.9s  2438 tokens
+08:49:07 multi_news   #57   tokchan2 score 0.076   12.1s  2438 tokens
+08:49:15 multi_news   #66   bf16     score 0.164    7.6s  3964 tokens
+08:49:23 multi_news   #66   kivi4    score 0.159    7.9s  3964 tokens
+08:49:30 multi_news   #66   kivi2    score 0.131    7.6s  3964 tokens
+08:49:44 multi_news   #66   token2   score 0.081   14.0s  3964 tokens
+08:49:54 multi_news   #66   channel2 score 0.085   10.1s  3964 tokens
+08:50:07 multi_news   #66   tokchan2 score 0.106   12.3s  3964 tokens
+08:50:15 multi_news   #82   bf16     score 0.220    8.4s  4108 tokens (truncated)
+08:50:24 multi_news   #82   kivi4    score 0.225    8.8s  4108 tokens (truncated)
+08:50:35 multi_news   #82   kivi2    score 0.203   11.4s  4108 tokens (truncated)
+08:50:49 multi_news   #82   token2   score 0.019   13.9s  4108 tokens (truncated)
+08:51:00 multi_news   #82   channel2 score 0.147   10.0s  4108 tokens (truncated)
+08:51:12 multi_news   #82   tokchan2 score 0.055   12.4s  4108 tokens (truncated)
+08:51:20 multi_news   #84   bf16     score 0.301    8.0s  1576 tokens
+08:51:31 multi_news   #84   kivi4    score 0.298   10.9s  1576 tokens
+08:51:41 multi_news   #84   kivi2    score 0.275   10.0s  1576 tokens
+08:51:55 multi_news   #84   token2   score 0.126   13.8s  1576 tokens
+08:52:05 multi_news   #84   channel2 score 0.220   10.0s  1576 tokens
+08:52:17 multi_news   #84   tokchan2 score 0.112   12.1s  1576 tokens
+08:52:27 multi_news   #89   bf16     score 0.190    9.6s  2105 tokens
+08:52:37 multi_news   #89   kivi4    score 0.173   10.2s  2105 tokens
+08:52:47 multi_news   #89   kivi2    score 0.191   10.2s  2105 tokens
+08:53:01 multi_news   #89   token2   score 0.200   13.7s  2105 tokens
+08:53:11 multi_news   #89   channel2 score 0.087   10.1s  2105 tokens
+08:53:23 multi_news   #89   tokchan2 score 0.130   12.4s  2105 tokens
+08:53:27 multi_news   #94   bf16     score 0.244    3.8s  495 tokens
+08:53:33 multi_news   #94   kivi4    score 0.273    6.2s  495 tokens
+08:53:42 multi_news   #94   kivi2    score 0.298    8.9s  495 tokens
+08:53:56 multi_news   #94   token2   score 0.047   14.2s  495 tokens
+08:54:07 multi_news   #94   channel2 score 0.147   10.4s  495 tokens
+08:54:20 multi_news   #94   tokchan2 score 0.105   13.4s  495 tokens
+08:54:28 multi_news   #101  bf16     score 0.232    8.0s  2465 tokens
+08:54:40 multi_news   #101  kivi4    score 0.218   11.6s  2465 tokens
+08:54:54 multi_news   #101  kivi2    score 0.241   13.6s  2465 tokens
+08:55:09 multi_news   #101  token2   score 0.096   15.7s  2465 tokens
+08:55:20 multi_news   #101  channel2 score 0.037   10.6s  2465 tokens
+08:55:33 multi_news   #101  tokchan2 score 0.122   12.7s  2465 tokens
+08:55:40 multi_news   #104  bf16     score 0.301    6.8s  1038 tokens
+08:55:48 multi_news   #104  kivi4    score 0.345    7.9s  1038 tokens
+08:55:59 multi_news   #104  kivi2    score 0.318   11.5s  1038 tokens
+08:56:13 multi_news   #104  token2   score 0.074   14.1s  1038 tokens
+08:56:24 multi_news   #104  channel2 score 0.164   10.4s  1038 tokens
+08:56:36 multi_news   #104  tokchan2 score 0.094   12.2s  1038 tokens
+08:56:44 multi_news   #115  bf16     score 0.180    8.4s  4108 tokens (truncated)
+08:56:54 multi_news   #115  kivi4    score 0.193    9.7s  4108 tokens (truncated)
+08:57:05 multi_news   #115  kivi2    score 0.182   10.6s  4108 tokens (truncated)
+08:57:19 multi_news   #115  token2   score 0.048   14.1s  4108 tokens (truncated)
+08:57:29 multi_news   #115  channel2 score 0.149   10.0s  4108 tokens (truncated)
+08:57:41 multi_news   #115  tokchan2 score 0.108   12.4s  4108 tokens (truncated)
+08:57:49 multi_news   #116  bf16     score 0.322    7.6s  1579 tokens
+08:57:56 multi_news   #116  kivi4    score 0.274    7.0s  1579 tokens
+08:58:07 multi_news   #116  kivi2    score 0.309   11.0s  1579 tokens
+08:58:21 multi_news   #116  token2   score 0.050   14.3s  1579 tokens
+08:58:31 multi_news   #116  channel2 score 0.281   10.1s  1579 tokens
+08:58:44 multi_news   #116  tokchan2 score 0.050   12.5s  1579 tokens
+08:58:52 multi_news   #122  bf16     score 0.141    8.0s  2849 tokens
+08:59:03 multi_news   #122  kivi4    score 0.168   10.6s  2849 tokens
+08:59:12 multi_news   #122  kivi2    score 0.154    9.3s  2849 tokens
+08:59:24 multi_news   #122  token2   score 0.139   12.5s  2849 tokens
+08:59:33 multi_news   #122  channel2 score 0.137    8.7s  2849 tokens
+08:59:44 multi_news   #122  tokchan2 score 0.139   11.2s  2849 tokens
+08:59:52 multi_news   #123  bf16     score 0.219    7.6s  2547 tokens
+09:00:02 multi_news   #123  kivi4    score 0.198    9.7s  2547 tokens
+09:00:13 multi_news   #123  kivi2    score 0.257   11.3s  2547 tokens
+09:00:26 multi_news   #123  token2   score 0.099   12.8s  2547 tokens
+09:00:35 multi_news   #123  channel2 score 0.175    9.3s  2547 tokens
+09:00:46 multi_news   #123  tokchan2 score 0.088   11.2s  2547 tokens
+09:00:54 multi_news   #134  bf16     score 0.227    7.9s  2104 tokens
+09:01:04 multi_news   #134  kivi4    score 0.240    9.7s  2104 tokens
+09:01:15 multi_news   #134  kivi2    score 0.190   10.5s  2104 tokens
+09:01:27 multi_news   #134  token2   score 0.117   12.3s  2104 tokens
+09:01:36 multi_news   #134  channel2 score 0.000    8.8s  2104 tokens
+09:01:47 multi_news   #134  tokchan2 score 0.053   10.9s  2104 tokens
+09:01:56 multi_news   #135  bf16     score 0.275    9.0s  3359 tokens
+09:02:07 multi_news   #135  kivi4    score 0.288   11.1s  3359 tokens
+09:02:18 multi_news   #135  kivi2    score 0.271   11.3s  3359 tokens
+09:02:31 multi_news   #135  token2   score 0.077   13.2s  3359 tokens
+09:02:40 multi_news   #135  channel2 score 0.051    9.2s  3359 tokens
+09:02:51 multi_news   #135  tokchan2 score 0.108   10.8s  3359 tokens
+09:02:57 multi_news   #137  bf16     score 0.197    5.4s  2631 tokens
+09:03:04 multi_news   #137  kivi4    score 0.188    7.0s  2631 tokens
+09:03:13 multi_news   #137  kivi2    score 0.243    9.3s  2631 tokens
+09:03:26 multi_news   #137  token2   score 0.065   12.5s  2631 tokens
+09:03:35 multi_news   #137  channel2 score 0.139    9.0s  2631 tokens
+09:03:46 multi_news   #137  tokchan2 score 0.103   11.3s  2631 tokens
+09:03:52 multi_news   #150  bf16     score 0.249    6.5s  2778 tokens
+09:04:00 multi_news   #150  kivi4    score 0.255    7.8s  2778 tokens
+09:04:10 multi_news   #150  kivi2    score 0.212    9.7s  2778 tokens
+09:04:23 multi_news   #150  token2   score 0.099   13.2s  2778 tokens
+09:04:32 multi_news   #150  channel2 score 0.215    9.3s  2778 tokens
+09:04:44 multi_news   #150  tokchan2 score 0.110   11.3s  2778 tokens
+09:04:52 multi_news   #154  bf16     score 0.307    8.2s  2358 tokens
+09:05:03 multi_news   #154  kivi4    score 0.289   11.0s  2358 tokens
+09:05:14 multi_news   #154  kivi2    score 0.253   10.8s  2358 tokens
+09:05:26 multi_news   #154  token2   score 0.080   12.3s  2358 tokens
+09:05:26 multi_news   #154  channel2 score 0.000    0.1s  2358 tokens
+09:05:37 multi_news   #154  tokchan2 score 0.128   10.8s  2358 tokens
+09:05:45 multi_news   #156  bf16     score 0.233    7.7s  4108 tokens (truncated)
+09:05:56 multi_news   #156  kivi4    score 0.253   11.0s  4108 tokens (truncated)
+09:06:08 multi_news   #156  kivi2    score 0.222   11.5s  4108 tokens (truncated)
+09:06:21 multi_news   #156  token2   score 0.065   13.1s  4108 tokens (truncated)
+09:06:30 multi_news   #156  channel2 score 0.182    9.5s  4108 tokens (truncated)
+09:06:42 multi_news   #156  tokchan2 score 0.075   11.8s  4108 tokens (truncated)
+09:06:50 multi_news   #185  bf16     score 0.233    8.3s  4108 tokens (truncated)
+09:06:59 multi_news   #185  kivi4    score 0.224    9.1s  4108 tokens (truncated)
+09:07:11 multi_news   #185  kivi2    score 0.189   11.7s  4108 tokens (truncated)
+09:07:25 multi_news   #185  token2   score 0.034   13.3s  4108 tokens (truncated)
+09:07:34 multi_news   #185  channel2 score 0.040    9.6s  4108 tokens (truncated)
+09:07:45 multi_news   #185  tokchan2 score 0.049   11.1s  4108 tokens (truncated)
+09:07:53 multi_news   #187  bf16     score 0.278    7.1s  1886 tokens
+09:08:02 multi_news   #187  kivi4    score 0.233    9.8s  1886 tokens
+09:08:11 multi_news   #187  kivi2    score 0.203    8.7s  1886 tokens
+09:08:24 multi_news   #187  token2   score 0.099   12.3s  1886 tokens
+09:08:30 multi_news   #187  channel2 score 0.136    6.9s  1886 tokens
+09:08:41 multi_news   #187  tokchan2 score 0.118   10.7s  1886 tokens
+09:08:49 multi_news   #192  bf16     score 0.236    7.4s  1665 tokens
+09:08:58 multi_news   #192  kivi4    score 0.261    9.8s  1665 tokens
+09:09:08 multi_news   #192  kivi2    score 0.282    9.8s  1665 tokens
+09:09:21 multi_news   #192  token2   score 0.117   12.8s  1665 tokens
+09:09:30 multi_news   #192  channel2 score 0.000    9.0s  1665 tokens
+09:09:41 multi_news   #192  tokchan2 score 0.098   10.8s  1665 tokens
+09:09:49 multi_news   #195  bf16     score 0.288    8.3s  1781 tokens
+09:09:57 multi_news   #195  kivi4    score 0.245    8.2s  1781 tokens
+09:10:07 multi_news   #195  kivi2    score 0.239    9.4s  1781 tokens
+09:10:19 multi_news   #195  token2   score 0.128   12.3s  1781 tokens
+09:10:28 multi_news   #195  channel2 score 0.172    8.7s  1781 tokens
+09:10:39 multi_news   #195  tokchan2 score 0.049   11.2s  1781 tokens
+09:10:41 trec         #5    bf16     score 1.000    1.3s  4096 tokens (truncated)
+09:10:43 trec         #5    kivi4    score 1.000    1.5s  4096 tokens (truncated)
+09:10:44 trec         #5    kivi2    score 1.000    1.5s  4096 tokens (truncated)
+09:10:46 trec         #5    token2   score 0.000    1.7s  4096 tokens (truncated)
+09:10:47 trec         #5    channel2 score 1.000    1.2s  4096 tokens (truncated)
+09:10:49 trec         #5    tokchan2 score 0.000    1.5s  4096 tokens (truncated)
+09:10:50 trec         #18   bf16     score 1.000    1.2s  2058 tokens
+09:10:51 trec         #18   kivi4    score 1.000    1.4s  2058 tokens
+09:10:53 trec         #18   kivi2    score 1.000    1.4s  2058 tokens
+09:10:54 trec         #18   token2   score 0.000    1.7s  2058 tokens
+09:10:55 trec         #18   channel2 score 1.000    1.2s  2058 tokens
+09:10:57 trec         #18   tokchan2 score 0.000    1.5s  2058 tokens
+09:10:58 trec         #19   bf16     score 1.000    1.2s  3061 tokens
+09:11:00 trec         #19   kivi4    score 1.000    1.5s  3061 tokens
+09:11:01 trec         #19   kivi2    score 1.000    1.5s  3061 tokens
+09:11:03 trec         #19   token2   score 0.000    1.7s  3061 tokens
+09:11:04 trec         #19   channel2 score 1.000    1.3s  3061 tokens
+09:11:06 trec         #19   tokchan2 score 0.000    1.5s  3061 tokens
+09:11:07 trec         #27   bf16     score 1.000    1.2s  4096 tokens (truncated)
+09:11:08 trec         #27   kivi4    score 1.000    1.5s  4096 tokens (truncated)
+09:11:10 trec         #27   kivi2    score 0.000    1.5s  4096 tokens (truncated)
+09:11:12 trec         #27   token2   score 0.000    1.8s  4096 tokens (truncated)
+09:11:13 trec         #27   channel2 score 0.000    1.3s  4096 tokens (truncated)
+09:11:14 trec         #27   tokchan2 score 0.000    1.5s  4096 tokens (truncated)
+09:11:16 trec         #33   bf16     score 1.000    1.2s  4096 tokens (truncated)
+09:11:17 trec         #33   kivi4    score 1.000    1.5s  4096 tokens (truncated)
+09:11:19 trec         #33   kivi2    score 1.000    1.5s  4096 tokens (truncated)
+09:11:20 trec         #33   token2   score 0.000    1.7s  4096 tokens (truncated)
+09:11:22 trec         #33   channel2 score 1.000    1.2s  4096 tokens (truncated)
+09:11:23 trec         #33   tokchan2 score 0.000    1.5s  4096 tokens (truncated)
+09:11:24 trec         #35   bf16     score 1.000    1.2s  4096 tokens (truncated)
+09:11:26 trec         #35   kivi4    score 1.000    1.5s  4096 tokens (truncated)
+09:11:27 trec         #35   kivi2    score 1.000    1.5s  4096 tokens (truncated)
+09:11:29 trec         #35   token2   score 0.000    1.7s  4096 tokens (truncated)
+09:11:30 trec         #35   channel2 score 1.000    1.2s  4096 tokens (truncated)
+09:11:32 trec         #35   tokchan2 score 0.000    1.5s  4096 tokens (truncated)
+09:11:33 trec         #45   bf16     score 1.000    1.2s  4096 tokens (truncated)
+09:11:34 trec         #45   kivi4    score 1.000    1.5s  4096 tokens (truncated)
+09:11:36 trec         #45   kivi2    score 1.000    1.5s  4096 tokens (truncated)
+09:11:38 trec         #45   token2   score 0.000    1.7s  4096 tokens (truncated)
+09:11:39 trec         #45   channel2 score 1.000    1.3s  4096 tokens (truncated)
+09:11:40 trec         #45   tokchan2 score 0.000    1.5s  4096 tokens (truncated)
+09:11:42 trec         #56   bf16     score 1.000    1.2s  4096 tokens (truncated)
+09:11:43 trec         #56   kivi4    score 1.000    1.4s  4096 tokens (truncated)
+09:11:45 trec         #56   kivi2    score 1.000    1.5s  4096 tokens (truncated)
+09:11:46 trec         #56   token2   score 0.000    1.7s  4096 tokens (truncated)
+09:11:48 trec         #56   channel2 score 0.000    1.2s  4096 tokens (truncated)
+09:11:49 trec         #56   tokchan2 score 0.000    1.5s  4096 tokens (truncated)
+09:11:50 trec         #59   bf16     score 1.000    1.2s  4096 tokens (truncated)
+09:11:52 trec         #59   kivi4    score 1.000    1.5s  4096 tokens (truncated)
+09:11:53 trec         #59   kivi2    score 1.000    1.5s  4096 tokens (truncated)
+09:11:55 trec         #59   token2   score 0.000    1.7s  4096 tokens (truncated)
+09:11:56 trec         #59   channel2 score 0.000    1.2s  4096 tokens (truncated)
+09:11:58 trec         #59   tokchan2 score 0.000    1.5s  4096 tokens (truncated)
+09:11:59 trec         #60   bf16     score 0.000    1.1s  2863 tokens
+09:12:00 trec         #60   kivi4    score 0.000    1.4s  2863 tokens
+09:12:02 trec         #60   kivi2    score 0.000    1.5s  2863 tokens
+09:12:03 trec         #60   token2   score 0.000    1.6s  2863 tokens
+09:12:04 trec         #60   channel2 score 0.000    1.2s  2863 tokens
+09:12:06 trec         #60   tokchan2 score 0.000    1.4s  2863 tokens
+09:12:07 trec         #75   bf16     score 0.000    1.2s  3844 tokens
+09:12:08 trec         #75   kivi4    score 0.000    1.5s  3844 tokens
+09:12:10 trec         #75   kivi2    score 0.000    1.5s  3844 tokens
+09:12:12 trec         #75   token2   score 0.000    1.6s  3844 tokens
+09:12:13 trec         #75   channel2 score 0.000    1.2s  3844 tokens
+09:12:14 trec         #75   tokchan2 score 0.000    1.4s  3844 tokens
+09:12:15 trec         #83   bf16     score 1.000    1.2s  4096 tokens (truncated)
+09:12:17 trec         #83   kivi4    score 1.000    1.5s  4096 tokens (truncated)
+09:12:18 trec         #83   kivi2    score 1.000    1.5s  4096 tokens (truncated)
+09:12:20 trec         #83   token2   score 0.000    1.7s  4096 tokens (truncated)
+09:12:21 trec         #83   channel2 score 1.000    1.2s  4096 tokens (truncated)
+09:12:23 trec         #83   tokchan2 score 0.000    1.4s  4096 tokens (truncated)
+09:12:24 trec         #85   bf16     score 1.000    1.2s  4096 tokens (truncated)
+09:12:25 trec         #85   kivi4    score 1.000    1.5s  4096 tokens (truncated)
+09:12:27 trec         #85   kivi2    score 0.000    1.5s  4096 tokens (truncated)
+09:12:29 trec         #85   token2   score 0.000    1.7s  4096 tokens (truncated)
+09:12:30 trec         #85   channel2 score 0.000    1.2s  4096 tokens (truncated)
+09:12:31 trec         #85   tokchan2 score 0.000    1.5s  4096 tokens (truncated)
+09:12:33 trec         #89   bf16     score 1.000    1.2s  4096 tokens (truncated)
+09:12:34 trec         #89   kivi4    score 1.000    1.6s  4096 tokens (truncated)
+09:12:36 trec         #89   kivi2    score 1.000    1.6s  4096 tokens (truncated)
+09:12:37 trec         #89   token2   score 0.000    1.8s  4096 tokens (truncated)
+09:12:39 trec         #89   channel2 score 1.000    1.3s  4096 tokens (truncated)
+09:12:40 trec         #89   tokchan2 score 0.000    1.6s  4096 tokens (truncated)
+09:12:42 trec         #105  bf16     score 1.000    1.3s  4096 tokens (truncated)
+09:12:43 trec         #105  kivi4    score 1.000    1.6s  4096 tokens (truncated)
+09:12:45 trec         #105  kivi2    score 1.000    1.6s  4096 tokens (truncated)
+09:12:47 trec         #105  token2   score 0.000    1.8s  4096 tokens (truncated)
+09:12:48 trec         #105  channel2 score 1.000    1.3s  4096 tokens (truncated)
+09:12:49 trec         #105  tokchan2 score 0.000    1.6s  4096 tokens (truncated)
+09:12:51 trec         #108  bf16     score 0.000    1.3s  4096 tokens (truncated)
+09:12:52 trec         #108  kivi4    score 0.000    1.5s  4096 tokens (truncated)
+09:12:54 trec         #108  kivi2    score 0.000    1.6s  4096 tokens (truncated)
+09:12:56 trec         #108  token2   score 0.000    1.8s  4096 tokens (truncated)
+09:12:57 trec         #108  channel2 score 0.000    1.3s  4096 tokens (truncated)
+09:12:59 trec         #108  tokchan2 score 0.000    1.6s  4096 tokens (truncated)
+09:13:00 trec         #114  bf16     score 1.000    1.3s  4096 tokens (truncated)
+09:13:02 trec         #114  kivi4    score 1.000    1.6s  4096 tokens (truncated)
+09:13:03 trec         #114  kivi2    score 1.000    1.6s  4096 tokens (truncated)
+09:13:05 trec         #114  token2   score 0.000    1.8s  4096 tokens (truncated)
+09:13:06 trec         #114  channel2 score 0.000    1.3s  4096 tokens (truncated)
+09:13:08 trec         #114  tokchan2 score 0.000    1.6s  4096 tokens (truncated)
+09:13:09 trec         #129  bf16     score 1.000    1.3s  4096 tokens (truncated)
+09:13:11 trec         #129  kivi4    score 1.000    1.6s  4096 tokens (truncated)
+09:13:12 trec         #129  kivi2    score 1.000    1.6s  4096 tokens (truncated)
+09:13:14 trec         #129  token2   score 0.000    1.8s  4096 tokens (truncated)
+09:13:15 trec         #129  channel2 score 0.000    1.3s  4096 tokens (truncated)
+09:13:17 trec         #129  tokchan2 score 0.000    1.6s  4096 tokens (truncated)
+09:13:18 trec         #132  bf16     score 0.000    1.3s  4096 tokens (truncated)
+09:13:20 trec         #132  kivi4    score 0.000    1.5s  4096 tokens (truncated)
+09:13:21 trec         #132  kivi2    score 0.000    1.6s  4096 tokens (truncated)
+09:13:23 trec         #132  token2   score 0.000    1.9s  4096 tokens (truncated)
+09:13:24 trec         #132  channel2 score 1.000    1.3s  4096 tokens (truncated)
+09:13:26 trec         #132  tokchan2 score 0.000    1.6s  4096 tokens (truncated)
+09:13:27 trec         #142  bf16     score 0.000    1.3s  4096 tokens (truncated)
+09:13:29 trec         #142  kivi4    score 0.000    1.5s  4096 tokens (truncated)
+09:13:30 trec         #142  kivi2    score 1.000    1.5s  4096 tokens (truncated)
+09:13:32 trec         #142  token2   score 0.000    1.7s  4096 tokens (truncated)
+09:13:33 trec         #142  channel2 score 0.000    1.3s  4096 tokens (truncated)
+09:13:35 trec         #142  tokchan2 score 0.000    1.7s  4096 tokens (truncated)
+09:13:36 trec         #144  bf16     score 1.000    1.2s  2727 tokens
+09:13:38 trec         #144  kivi4    score 1.000    1.5s  2727 tokens
+09:13:39 trec         #144  kivi2    score 1.000    1.5s  2727 tokens
+09:13:41 trec         #144  token2   score 0.000    1.8s  2727 tokens
+09:13:42 trec         #144  channel2 score 1.000    1.3s  2727 tokens
+09:13:44 trec         #144  tokchan2 score 0.000    1.6s  2727 tokens
+09:13:45 trec         #157  bf16     score 1.000    1.3s  4096 tokens (truncated)
+09:13:47 trec         #157  kivi4    score 1.000    1.7s  4096 tokens (truncated)
+09:13:49 trec         #157  kivi2    score 1.000    1.6s  4096 tokens (truncated)
+09:13:51 trec         #157  token2   score 0.000    1.9s  4096 tokens (truncated)
+09:13:52 trec         #157  channel2 score 1.000    1.3s  4096 tokens (truncated)
+09:13:53 trec         #157  tokchan2 score 0.000    1.6s  4096 tokens (truncated)
+09:13:55 trec         #160  bf16     score 1.000    1.4s  4096 tokens (truncated)
+09:13:56 trec         #160  kivi4    score 1.000    1.5s  4096 tokens (truncated)
+09:13:58 trec         #160  kivi2    score 1.000    1.5s  4096 tokens (truncated)
+09:14:00 trec         #160  token2   score 0.000    1.7s  4096 tokens (truncated)
+09:14:01 trec         #160  channel2 score 1.000    1.3s  4096 tokens (truncated)
+09:14:02 trec         #160  tokchan2 score 0.000    1.5s  4096 tokens (truncated)
+09:14:04 trec         #175  bf16     score 0.000    1.3s  4096 tokens (truncated)
+09:14:05 trec         #175  kivi4    score 0.000    1.5s  4096 tokens (truncated)
+09:14:07 trec         #175  kivi2    score 0.000    1.5s  4096 tokens (truncated)
+09:14:09 trec         #175  token2   score 0.000    1.7s  4096 tokens (truncated)
+09:14:10 trec         #175  channel2 score 0.000    1.2s  4096 tokens (truncated)
+09:14:11 trec         #175  tokchan2 score 0.000    1.5s  4096 tokens (truncated)
+09:14:13 trec         #179  bf16     score 1.000    1.3s  3507 tokens
+09:14:14 trec         #179  kivi4    score 1.000    1.5s  3507 tokens
+09:14:16 trec         #179  kivi2    score 0.000    1.5s  3507 tokens
+09:14:17 trec         #179  token2   score 0.000    1.7s  3507 tokens
+09:14:19 trec         #179  channel2 score 0.000    1.3s  3507 tokens
+09:14:20 trec         #179  tokchan2 score 0.000    1.5s  3507 tokens
+09:14:21 trec         #182  bf16     score 1.000    1.2s  4096 tokens (truncated)
+09:14:23 trec         #182  kivi4    score 1.000    1.5s  4096 tokens (truncated)
+09:14:24 trec         #182  kivi2    score 1.000    1.5s  4096 tokens (truncated)
+09:14:26 trec         #182  token2   score 0.000    1.7s  4096 tokens (truncated)
+09:14:27 trec         #182  channel2 score 0.000    1.2s  4096 tokens (truncated)
+09:14:29 trec         #182  tokchan2 score 0.000    1.5s  4096 tokens (truncated)
+09:14:30 trec         #184  bf16     score 1.000    1.3s  4096 tokens (truncated)
+09:14:32 trec         #184  kivi4    score 1.000    1.5s  4096 tokens (truncated)
+09:14:33 trec         #184  kivi2    score 1.000    1.5s  4096 tokens (truncated)
+09:14:35 trec         #184  token2   score 0.000    1.7s  4096 tokens (truncated)
+09:14:36 trec         #184  channel2 score 1.000    1.2s  4096 tokens (truncated)
+09:14:38 trec         #184  tokchan2 score 0.000    1.6s  4096 tokens (truncated)
+09:14:39 trec         #185  bf16     score 1.000    1.3s  4096 tokens (truncated)
+09:14:41 trec         #185  kivi4    score 1.000    1.5s  4096 tokens (truncated)
+09:14:42 trec         #185  kivi2    score 1.000    1.5s  4096 tokens (truncated)
+09:14:44 trec         #185  token2   score 0.000    1.7s  4096 tokens (truncated)
+09:14:45 trec         #185  channel2 score 1.000    1.3s  4096 tokens (truncated)
+09:14:47 trec         #185  tokchan2 score 0.000    1.6s  4096 tokens (truncated)
+09:14:48 trec         #194  bf16     score 0.000    1.3s  4095 tokens (truncated)
+09:14:50 trec         #194  kivi4    score 0.000    1.5s  4095 tokens (truncated)
+09:14:51 trec         #194  kivi2    score 0.000    1.5s  4095 tokens (truncated)
+09:14:53 trec         #194  token2   score 0.000    1.8s  4095 tokens (truncated)
+09:14:54 trec         #194  channel2 score 0.000    1.3s  4095 tokens (truncated)
+09:14:56 trec         #194  tokchan2 score 0.000    1.5s  4095 tokens (truncated)
+09:14:57 trec         #195  bf16     score 0.000    1.3s  4096 tokens (truncated)
+09:14:59 trec         #195  kivi4    score 1.000    1.6s  4096 tokens (truncated)
+09:15:00 trec         #195  kivi2    score 0.000    1.6s  4096 tokens (truncated)
+09:15:02 trec         #195  token2   score 0.000    1.8s  4096 tokens (truncated)
+09:15:03 trec         #195  channel2 score 0.000    1.3s  4096 tokens (truncated)
+09:15:05 trec         #195  tokchan2 score 0.000    1.5s  4096 tokens (truncated)
+09:15:06 triviaqa     #2    bf16     score 1.000    0.7s  4096 tokens (truncated)
+09:15:07 triviaqa     #2    kivi4    score 1.000    0.8s  4096 tokens (truncated)
+09:15:08 triviaqa     #2    kivi2    score 0.400    0.8s  4096 tokens (truncated)
+09:15:09 triviaqa     #2    token2   score 0.000    0.9s  4096 tokens (truncated)
+09:15:10 triviaqa     #2    channel2 score 0.000    0.7s  4096 tokens (truncated)
+09:15:10 triviaqa     #2    tokchan2 score 0.000    0.8s  4096 tokens (truncated)
+09:15:11 triviaqa     #3    bf16     score 1.000    0.7s  4096 tokens (truncated)
+09:15:12 triviaqa     #3    kivi4    score 1.000    0.8s  4096 tokens (truncated)
+09:15:13 triviaqa     #3    kivi2    score 1.000    0.8s  4096 tokens (truncated)
+09:15:14 triviaqa     #3    token2   score 0.000    1.0s  4096 tokens (truncated)
+09:15:15 triviaqa     #3    channel2 score 0.000    0.7s  4096 tokens (truncated)
+09:15:15 triviaqa     #3    tokchan2 score 0.000    0.8s  4096 tokens (truncated)
+09:15:16 triviaqa     #6    bf16     score 1.000    0.7s  4096 tokens (truncated)
+09:15:17 triviaqa     #6    kivi4    score 1.000    0.8s  4096 tokens (truncated)
+09:15:18 triviaqa     #6    kivi2    score 1.000    0.8s  4096 tokens (truncated)
+09:15:19 triviaqa     #6    token2   score 0.000    0.9s  4096 tokens (truncated)
+09:15:19 triviaqa     #6    channel2 score 1.000    0.7s  4096 tokens (truncated)
+09:15:20 triviaqa     #6    tokchan2 score 0.000    0.8s  4096 tokens (truncated)
+09:15:21 triviaqa     #12   bf16     score 1.000    0.7s  4096 tokens (truncated)
+09:15:22 triviaqa     #12   kivi4    score 1.000    0.8s  4096 tokens (truncated)
+09:15:23 triviaqa     #12   kivi2    score 1.000    0.9s  4096 tokens (truncated)
+09:15:24 triviaqa     #12   token2   score 0.500    0.9s  4096 tokens (truncated)
+09:15:24 triviaqa     #12   channel2 score 1.000    0.7s  4096 tokens (truncated)
+09:15:25 triviaqa     #12   tokchan2 score 0.000    0.8s  4096 tokens (truncated)
+09:15:26 triviaqa     #25   bf16     score 1.000    0.7s  4096 tokens (truncated)
+09:15:27 triviaqa     #25   kivi4    score 1.000    0.8s  4096 tokens (truncated)
+09:15:27 triviaqa     #25   kivi2    score 1.000    0.8s  4096 tokens (truncated)
+09:15:28 triviaqa     #25   token2   score 0.000    0.9s  4096 tokens (truncated)
+09:15:29 triviaqa     #25   channel2 score 0.211    0.7s  4096 tokens (truncated)
+09:15:30 triviaqa     #25   tokchan2 score 0.000    0.8s  4096 tokens (truncated)
+09:15:31 triviaqa     #28   bf16     score 1.000    0.7s  3296 tokens
+09:15:31 triviaqa     #28   kivi4    score 1.000    0.8s  3296 tokens
+09:15:32 triviaqa     #28   kivi2    score 1.000    0.8s  3296 tokens
+09:15:33 triviaqa     #28   token2   score 0.000    0.9s  3296 tokens
+09:15:34 triviaqa     #28   channel2 score 1.000    0.7s  3296 tokens
+09:15:35 triviaqa     #28   tokchan2 score 0.000    0.8s  3296 tokens
+09:15:35 triviaqa     #29   bf16     score 1.000    0.7s  4096 tokens (truncated)
+09:15:36 triviaqa     #29   kivi4    score 1.000    0.8s  4096 tokens (truncated)
+09:15:37 triviaqa     #29   kivi2    score 1.000    0.8s  4096 tokens (truncated)
+09:15:38 triviaqa     #29   token2   score 0.000    0.9s  4096 tokens (truncated)
+09:15:39 triviaqa     #29   channel2 score 1.000    0.7s  4096 tokens (truncated)
+09:15:40 triviaqa     #29   tokchan2 score 0.000    0.8s  4096 tokens (truncated)
+09:15:40 triviaqa     #30   bf16     score 1.000    0.7s  4096 tokens (truncated)
+09:15:41 triviaqa     #30   kivi4    score 1.000    0.8s  4096 tokens (truncated)
+09:15:42 triviaqa     #30   kivi2    score 0.000    0.8s  4096 tokens (truncated)
+09:15:43 triviaqa     #30   token2   score 0.000    1.0s  4096 tokens (truncated)
+09:15:44 triviaqa     #30   channel2 score 0.000    0.7s  4096 tokens (truncated)
+09:15:45 triviaqa     #30   tokchan2 score 0.000    0.9s  4096 tokens (truncated)
+09:15:45 triviaqa     #35   bf16     score 1.000    0.7s  4096 tokens (truncated)
+09:15:46 triviaqa     #35   kivi4    score 1.000    0.8s  4096 tokens (truncated)
+09:15:47 triviaqa     #35   kivi2    score 1.000    0.8s  4096 tokens (truncated)
+09:15:48 triviaqa     #35   token2   score 0.000    0.9s  4096 tokens (truncated)
+09:15:49 triviaqa     #35   channel2 score 0.000    0.7s  4096 tokens (truncated)
+09:15:49 triviaqa     #35   tokchan2 score 0.000    0.8s  4096 tokens (truncated)
+09:15:50 triviaqa     #54   bf16     score 1.000    0.6s  2669 tokens
+09:15:51 triviaqa     #54   kivi4    score 1.000    0.8s  2669 tokens
+09:15:52 triviaqa     #54   kivi2    score 1.000    0.8s  2669 tokens
+09:15:53 triviaqa     #54   token2   score 0.000    0.9s  2669 tokens
+09:15:53 triviaqa     #54   channel2 score 0.100    0.7s  2669 tokens
+09:15:54 triviaqa     #54   tokchan2 score 0.000    0.8s  2669 tokens
+09:15:55 triviaqa     #56   bf16     score 1.000    0.7s  4096 tokens (truncated)
+09:15:56 triviaqa     #56   kivi4    score 1.000    0.9s  4096 tokens (truncated)
+09:15:56 triviaqa     #56   kivi2    score 0.667    0.8s  4096 tokens (truncated)
+09:15:57 triviaqa     #56   token2   score 0.500    1.0s  4096 tokens (truncated)
+09:15:58 triviaqa     #56   channel2 score 0.000    0.7s  4096 tokens (truncated)
+09:15:59 triviaqa     #56   tokchan2 score 0.333    0.8s  4096 tokens (truncated)
+09:16:00 triviaqa     #61   bf16     score 0.000    0.7s  4096 tokens (truncated)
+09:16:01 triviaqa     #61   kivi4    score 0.000    0.8s  4096 tokens (truncated)
+09:16:01 triviaqa     #61   kivi2    score 0.000    0.8s  4096 tokens (truncated)
+09:16:02 triviaqa     #61   token2   score 0.000    0.9s  4096 tokens (truncated)
+09:16:03 triviaqa     #61   channel2 score 0.000    0.7s  4096 tokens (truncated)
+09:16:04 triviaqa     #61   tokchan2 score 0.000    0.9s  4096 tokens (truncated)
+09:16:05 triviaqa     #79   bf16     score 1.000    0.7s  4096 tokens (truncated)
+09:16:05 triviaqa     #79   kivi4    score 1.000    0.8s  4096 tokens (truncated)
+09:16:06 triviaqa     #79   kivi2    score 1.000    0.8s  4096 tokens (truncated)
+09:16:07 triviaqa     #79   token2   score 0.000    0.9s  4096 tokens (truncated)
+09:16:08 triviaqa     #79   channel2 score 0.000    0.7s  4096 tokens (truncated)
+09:16:09 triviaqa     #79   tokchan2 score 0.000    0.8s  4096 tokens (truncated)
+09:16:10 triviaqa     #86   bf16     score 1.000    0.7s  4096 tokens (truncated)
+09:16:10 triviaqa     #86   kivi4    score 1.000    0.8s  4096 tokens (truncated)
+09:16:11 triviaqa     #86   kivi2    score 0.000    0.8s  4096 tokens (truncated)
+09:16:12 triviaqa     #86   token2   score 0.061    0.9s  4096 tokens (truncated)
+09:16:13 triviaqa     #86   channel2 score 0.000    0.7s  4096 tokens (truncated)
+09:16:14 triviaqa     #86   tokchan2 score 0.091    0.8s  4096 tokens (truncated)
+09:16:14 triviaqa     #88   bf16     score 0.000    0.7s  4096 tokens (truncated)
+09:16:15 triviaqa     #88   kivi4    score 0.000    0.8s  4096 tokens (truncated)
+09:16:16 triviaqa     #88   kivi2    score 0.000    0.8s  4096 tokens (truncated)
+09:16:17 triviaqa     #88   token2   score 0.167    0.9s  4096 tokens (truncated)
+09:16:18 triviaqa     #88   channel2 score 0.000    0.7s  4096 tokens (truncated)
+09:16:19 triviaqa     #88   tokchan2 score 0.000    0.8s  4096 tokens (truncated)
+09:16:19 triviaqa     #90   bf16     score 1.000    0.7s  4096 tokens (truncated)
+09:16:20 triviaqa     #90   kivi4    score 1.000    0.8s  4096 tokens (truncated)
+09:16:21 triviaqa     #90   kivi2    score 0.000    0.8s  4096 tokens (truncated)
+09:16:22 triviaqa     #90   token2   score 0.000    0.9s  4096 tokens (truncated)
+09:16:23 triviaqa     #90   channel2 score 0.125    0.7s  4096 tokens (truncated)
+09:16:23 triviaqa     #90   tokchan2 score 0.000    0.8s  4096 tokens (truncated)
+09:16:24 triviaqa     #92   bf16     score 1.000    0.7s  4096 tokens (truncated)
+09:16:25 triviaqa     #92   kivi4    score 1.000    0.8s  4096 tokens (truncated)
+09:16:26 triviaqa     #92   kivi2    score 1.000    0.8s  4096 tokens (truncated)
+09:16:27 triviaqa     #92   token2   score 0.000    1.0s  4096 tokens (truncated)
+09:16:27 triviaqa     #92   channel2 score 0.250    0.7s  4096 tokens (truncated)
+09:16:28 triviaqa     #92   tokchan2 score 0.000    0.8s  4096 tokens (truncated)
+09:16:29 triviaqa     #110  bf16     score 1.000    0.7s  4096 tokens (truncated)
+09:16:30 triviaqa     #110  kivi4    score 1.000    0.8s  4096 tokens (truncated)
+09:16:31 triviaqa     #110  kivi2    score 1.000    0.8s  4096 tokens (truncated)
+09:16:32 triviaqa     #110  token2   score 0.000    0.9s  4096 tokens (truncated)
+09:16:32 triviaqa     #110  channel2 score 1.000    0.7s  4096 tokens (truncated)
+09:16:33 triviaqa     #110  tokchan2 score 0.000    0.9s  4096 tokens (truncated)
+09:16:34 triviaqa     #111  bf16     score 1.000    0.7s  3421 tokens
+09:16:35 triviaqa     #111  kivi4    score 1.000    0.8s  3421 tokens
+09:16:35 triviaqa     #111  kivi2    score 1.000    0.8s  3421 tokens
+09:16:36 triviaqa     #111  token2   score 0.000    0.9s  3421 tokens
+09:16:37 triviaqa     #111  channel2 score 1.000    0.7s  3421 tokens
+09:16:38 triviaqa     #111  tokchan2 score 0.000    0.8s  3421 tokens
+09:16:38 triviaqa     #127  bf16     score 1.000    0.7s  4096 tokens (truncated)
+09:16:39 triviaqa     #127  kivi4    score 1.000    0.8s  4096 tokens (truncated)
+09:16:40 triviaqa     #127  kivi2    score 1.000    0.8s  4096 tokens (truncated)
+09:16:41 triviaqa     #127  token2   score 0.000    0.9s  4096 tokens (truncated)
+09:16:42 triviaqa     #127  channel2 score 0.000    0.7s  4096 tokens (truncated)
+09:16:43 triviaqa     #127  tokchan2 score 0.000    0.9s  4096 tokens (truncated)
+09:16:43 triviaqa     #130  bf16     score 1.000    0.7s  3348 tokens
+09:16:44 triviaqa     #130  kivi4    score 1.000    0.8s  3348 tokens
+09:16:45 triviaqa     #130  kivi2    score 1.000    0.8s  3348 tokens
+09:16:46 triviaqa     #130  token2   score 0.333    0.9s  3348 tokens
+09:16:47 triviaqa     #130  channel2 score 0.667    0.7s  3348 tokens
+09:16:47 triviaqa     #130  tokchan2 score 0.000    0.8s  3348 tokens
+09:16:48 triviaqa     #134  bf16     score 1.000    0.7s  4096 tokens (truncated)
+09:16:49 triviaqa     #134  kivi4    score 1.000    0.8s  4096 tokens (truncated)
+09:16:50 triviaqa     #134  kivi2    score 0.000    0.8s  4096 tokens (truncated)
+09:16:51 triviaqa     #134  token2   score 0.000    0.9s  4096 tokens (truncated)
+09:16:51 triviaqa     #134  channel2 score 0.000    0.7s  4096 tokens (truncated)
+09:16:52 triviaqa     #134  tokchan2 score 0.000    0.8s  4096 tokens (truncated)
+09:16:53 triviaqa     #142  bf16     score 0.000    0.7s  4096 tokens (truncated)
+09:16:54 triviaqa     #142  kivi4    score 0.000    0.8s  4096 tokens (truncated)
+09:16:55 triviaqa     #142  kivi2    score 0.000    0.8s  4096 tokens (truncated)
+09:16:55 triviaqa     #142  token2   score 0.000    0.9s  4096 tokens (truncated)
+09:16:56 triviaqa     #142  channel2 score 0.000    0.7s  4096 tokens (truncated)
+09:16:57 triviaqa     #142  tokchan2 score 0.000    0.8s  4096 tokens (truncated)
+09:16:58 triviaqa     #153  bf16     score 1.000    0.7s  4096 tokens (truncated)
+09:16:59 triviaqa     #153  kivi4    score 1.000    0.8s  4096 tokens (truncated)
+09:16:59 triviaqa     #153  kivi2    score 1.000    0.8s  4096 tokens (truncated)
+09:17:00 triviaqa     #153  token2   score 0.000    0.9s  4096 tokens (truncated)
+09:17:01 triviaqa     #153  channel2 score 1.000    0.7s  4096 tokens (truncated)
+09:17:02 triviaqa     #153  tokchan2 score 0.000    0.9s  4096 tokens (truncated)
+09:17:03 triviaqa     #157  bf16     score 1.000    0.7s  4096 tokens (truncated)
+09:17:03 triviaqa     #157  kivi4    score 1.000    0.8s  4096 tokens (truncated)
+09:17:04 triviaqa     #157  kivi2    score 1.000    0.8s  4096 tokens (truncated)
+09:17:05 triviaqa     #157  token2   score 0.000    0.9s  4096 tokens (truncated)
+09:17:06 triviaqa     #157  channel2 score 0.400    0.7s  4096 tokens (truncated)
+09:17:07 triviaqa     #157  tokchan2 score 0.000    0.8s  4096 tokens (truncated)
+09:17:08 triviaqa     #170  bf16     score 1.000    0.7s  4096 tokens (truncated)
+09:17:08 triviaqa     #170  kivi4    score 1.000    0.8s  4096 tokens (truncated)
+09:17:09 triviaqa     #170  kivi2    score 1.000    0.8s  4096 tokens (truncated)
+09:17:10 triviaqa     #170  token2   score 0.000    0.9s  4096 tokens (truncated)
+09:17:11 triviaqa     #170  channel2 score 1.000    0.7s  4096 tokens (truncated)
+09:17:12 triviaqa     #170  tokchan2 score 0.000    0.8s  4096 tokens (truncated)
+09:17:12 triviaqa     #178  bf16     score 1.000    0.6s  3061 tokens
+09:17:13 triviaqa     #178  kivi4    score 1.000    0.8s  3061 tokens
+09:17:14 triviaqa     #178  kivi2    score 0.400    0.8s  3061 tokens
+09:17:15 triviaqa     #178  token2   score 0.000    0.9s  3061 tokens
+09:17:15 triviaqa     #178  channel2 score 0.087    0.6s  3061 tokens
+09:17:16 triviaqa     #178  tokchan2 score 0.000    0.8s  3061 tokens
+09:17:17 triviaqa     #189  bf16     score 0.000    0.7s  4096 tokens (truncated)
+09:17:18 triviaqa     #189  kivi4    score 0.000    0.8s  4096 tokens (truncated)
+09:17:18 triviaqa     #189  kivi2    score 0.000    0.8s  4096 tokens (truncated)
+09:17:19 triviaqa     #189  token2   score 0.000    0.9s  4096 tokens (truncated)
+09:17:20 triviaqa     #189  channel2 score 0.000    0.7s  4096 tokens (truncated)
+09:17:21 triviaqa     #189  tokchan2 score 0.000    0.8s  4096 tokens (truncated)
+09:17:22 triviaqa     #191  bf16     score 1.000    0.7s  4096 tokens (truncated)
+09:17:22 triviaqa     #191  kivi4    score 1.000    0.8s  4096 tokens (truncated)
+09:17:23 triviaqa     #191  kivi2    score 1.000    0.8s  4096 tokens (truncated)
+09:17:24 triviaqa     #191  token2   score 0.000    0.9s  4096 tokens (truncated)
+09:17:25 triviaqa     #191  channel2 score 1.000    0.7s  4096 tokens (truncated)
+09:17:26 triviaqa     #191  tokchan2 score 0.000    0.8s  4096 tokens (truncated)
+09:17:26 triviaqa     #192  bf16     score 1.000    0.7s  4096 tokens (truncated)
+09:17:27 triviaqa     #192  kivi4    score 1.000    0.8s  4096 tokens (truncated)
+09:17:28 triviaqa     #192  kivi2    score 1.000    0.8s  4096 tokens (truncated)
+09:17:29 triviaqa     #192  token2   score 0.000    0.9s  4096 tokens (truncated)
+09:17:30 triviaqa     #192  channel2 score 0.000    0.7s  4096 tokens (truncated)
+09:17:30 triviaqa     #192  tokchan2 score 0.000    0.8s  4096 tokens (truncated)
+09:17:33 samsum       #2    bf16     score 0.357    2.4s  4096 tokens (truncated)
+09:17:36 samsum       #2    kivi4    score 0.258    2.9s  4096 tokens (truncated)
+09:17:38 samsum       #2    kivi2    score 0.242    1.9s  4096 tokens (truncated)
+09:17:41 samsum       #2    token2   score 0.000    3.3s  4096 tokens (truncated)
+09:17:44 samsum       #2    channel2 score 0.308    2.4s  4096 tokens (truncated)
+09:17:44 samsum       #2    tokchan2 score 0.000    0.2s  4096 tokens (truncated)
+09:17:47 samsum       #5    bf16     score 0.324    2.5s  4096 tokens (truncated)
+09:17:50 samsum       #5    kivi4    score 0.324    2.9s  4096 tokens (truncated)
+09:17:51 samsum       #5    kivi2    score 0.324    1.8s  4096 tokens (truncated)
+09:17:54 samsum       #5    token2   score 0.000    2.3s  4096 tokens (truncated)
+09:17:56 samsum       #5    channel2 score 0.190    2.4s  4096 tokens (truncated)
+09:17:57 samsum       #5    tokchan2 score 0.000    0.6s  4096 tokens (truncated)
+09:17:59 samsum       #10   bf16     score 0.300    2.4s  4096 tokens (truncated)
+09:18:02 samsum       #10   kivi4    score 0.273    3.0s  4096 tokens (truncated)
+09:18:05 samsum       #10   kivi2    score 0.308    3.0s  4096 tokens (truncated)
+09:18:08 samsum       #10   token2   score 0.091    3.4s  4096 tokens (truncated)
+09:18:11 samsum       #10   channel2 score 0.200    2.5s  4096 tokens (truncated)
+09:18:11 samsum       #10   tokchan2 score 0.000    0.3s  4096 tokens (truncated)
+09:18:14 samsum       #16   bf16     score 0.436    2.5s  4095 tokens (truncated)
+09:18:17 samsum       #16   kivi4    score 0.431    3.1s  4095 tokens (truncated)
+09:18:20 samsum       #16   kivi2    score 0.510    3.0s  4095 tokens (truncated)
+09:18:20 samsum       #16   token2   score 0.077    0.2s  4095 tokens (truncated)
+09:18:22 samsum       #16   channel2 score 0.444    2.5s  4095 tokens (truncated)
+09:18:23 samsum       #16   tokchan2 score 0.200    0.4s  4095 tokens (truncated)
+09:18:25 samsum       #18   bf16     score 0.488    2.4s  4096 tokens (truncated)
+09:18:28 samsum       #18   kivi4    score 0.526    3.0s  4096 tokens (truncated)
+09:18:31 samsum       #18   kivi2    score 0.304    3.0s  4096 tokens (truncated)
+09:18:35 samsum       #18   token2   score 0.133    3.4s  4096 tokens (truncated)
+09:18:37 samsum       #18   channel2 score 0.333    2.5s  4096 tokens (truncated)
+09:18:37 samsum       #18   tokchan2 score 0.000    0.2s  4096 tokens (truncated)
+09:18:40 samsum       #24   bf16     score 0.471    2.4s  4096 tokens (truncated)
+09:18:43 samsum       #24   kivi4    score 0.432    3.0s  4096 tokens (truncated)
+09:18:46 samsum       #24   kivi2    score 0.400    3.0s  4096 tokens (truncated)
+09:18:49 samsum       #24   token2   score 0.160    3.4s  4096 tokens (truncated)
+09:18:52 samsum       #24   channel2 score 0.256    2.4s  4096 tokens (truncated)
+09:18:52 samsum       #24   tokchan2 score 0.100    0.4s  4096 tokens (truncated)
+09:18:55 samsum       #47   bf16     score 0.435    2.5s  4096 tokens (truncated)
+09:18:58 samsum       #47   kivi4    score 0.435    3.0s  4096 tokens (truncated)
+09:19:01 samsum       #47   kivi2    score 0.588    3.0s  4096 tokens (truncated)
+09:19:01 samsum       #47   token2   score 0.000    0.2s  4096 tokens (truncated)
+09:19:03 samsum       #47   channel2 score 0.300    2.5s  4096 tokens (truncated)
+09:19:06 samsum       #47   tokchan2 score 0.105    3.0s  4096 tokens (truncated)
+09:19:09 samsum       #55   bf16     score 0.533    2.2s  4096 tokens (truncated)
+09:19:12 samsum       #55   kivi4    score 0.429    2.9s  4096 tokens (truncated)
+09:19:13 samsum       #55   kivi2    score 0.429    1.0s  4096 tokens (truncated)
+09:19:13 samsum       #55   token2   score 0.000    0.2s  4096 tokens (truncated)
+09:19:15 samsum       #55   channel2 score 0.286    2.4s  4096 tokens (truncated)
+09:19:18 samsum       #55   tokchan2 score 0.000    2.9s  4096 tokens (truncated)
+09:19:19 samsum       #67   bf16     score 0.700    0.6s  4096 tokens (truncated)
+09:19:19 samsum       #67   kivi4    score 0.700    0.7s  4096 tokens (truncated)
+09:19:21 samsum       #67   kivi2    score 0.387    1.2s  4096 tokens (truncated)
+09:19:21 samsum       #67   token2   score 0.143    0.3s  4096 tokens (truncated)
+09:19:23 samsum       #67   channel2 score 0.370    2.4s  4096 tokens (truncated)
+09:19:26 samsum       #67   tokchan2 score 0.125    2.9s  4096 tokens (truncated)
+09:19:29 samsum       #71   bf16     score 0.650    2.3s  4096 tokens (truncated)
+09:19:31 samsum       #71   kivi4    score 0.650    2.6s  4096 tokens (truncated)
+09:19:34 samsum       #71   kivi2    score 0.686    2.8s  4096 tokens (truncated)
+09:19:35 samsum       #71   token2   score 0.000    0.6s  4096 tokens (truncated)
+09:19:37 samsum       #71   channel2 score 0.722    2.3s  4096 tokens (truncated)
+09:19:37 samsum       #71   tokchan2 score 0.000    0.4s  4096 tokens (truncated)
+09:19:40 samsum       #76   bf16     score 0.607    2.3s  4096 tokens (truncated)
+09:19:43 samsum       #76   kivi4    score 0.632    2.9s  4096 tokens (truncated)
+09:19:46 samsum       #76   kivi2    score 0.441    3.0s  4096 tokens (truncated)
+09:19:46 samsum       #76   token2   score 0.053    0.2s  4096 tokens (truncated)
+09:19:48 samsum       #76   channel2 score 0.473    2.4s  4096 tokens (truncated)
+09:19:50 samsum       #76   tokchan2 score 0.189    2.1s  4096 tokens (truncated)
+09:19:53 samsum       #81   bf16     score 0.276    2.4s  4096 tokens (truncated)
+09:19:56 samsum       #81   kivi4    score 0.354    2.9s  4096 tokens (truncated)
+09:19:59 samsum       #81   kivi2    score 0.297    3.0s  4096 tokens (truncated)
+09:20:02 samsum       #81   token2   score 0.100    3.4s  4096 tokens (truncated)
+09:20:04 samsum       #81   channel2 score 0.136    2.4s  4096 tokens (truncated)
+09:20:07 samsum       #81   tokchan2 score 0.148    2.9s  4096 tokens (truncated)
+09:20:10 samsum       #82   bf16     score 0.687    2.4s  4096 tokens (truncated)
+09:20:13 samsum       #82   kivi4    score 0.647    2.9s  4096 tokens (truncated)
+09:20:15 samsum       #82   kivi2    score 0.519    2.9s  4096 tokens (truncated)
+09:20:16 samsum       #82   token2   score 0.125    0.3s  4096 tokens (truncated)
+09:20:18 samsum       #82   channel2 score 0.368    2.4s  4096 tokens (truncated)
+09:20:21 samsum       #82   tokchan2 score 0.000    2.9s  4096 tokens (truncated)
+09:20:24 samsum       #85   bf16     score 0.286    2.4s  3725 tokens
+09:20:27 samsum       #85   kivi4    score 0.293    3.0s  3725 tokens
+09:20:30 samsum       #85   kivi2    score 0.158    2.9s  3725 tokens
+09:20:31 samsum       #85   token2   score 0.069    1.6s  3725 tokens
+09:20:34 samsum       #85   channel2 score 0.190    2.4s  3725 tokens
+09:20:34 samsum       #85   tokchan2 score 0.000    0.3s  3725 tokens
+09:20:36 samsum       #88   bf16     score 0.667    2.5s  4096 tokens (truncated)
+09:20:39 samsum       #88   kivi4    score 0.667    2.9s  4096 tokens (truncated)
+09:20:41 samsum       #88   kivi2    score 0.556    2.1s  4096 tokens (truncated)
+09:20:42 samsum       #88   token2   score 0.000    0.2s  4096 tokens (truncated)
+09:20:44 samsum       #88   channel2 score 0.500    2.4s  4096 tokens (truncated)
+09:20:46 samsum       #88   tokchan2 score 0.069    1.7s  4096 tokens (truncated)
+09:20:48 samsum       #89   bf16     score 0.471    2.4s  4096 tokens (truncated)
+09:20:51 samsum       #89   kivi4    score 0.400    2.8s  4096 tokens (truncated)
+09:20:54 samsum       #89   kivi2    score 0.237    2.9s  4096 tokens (truncated)
+09:20:57 samsum       #89   token2   score 0.059    3.3s  4096 tokens (truncated)
+09:20:59 samsum       #89   channel2 score 0.233    2.4s  4096 tokens (truncated)
+09:21:02 samsum       #89   tokchan2 score 0.043    2.9s  4096 tokens (truncated)
+09:21:04 samsum       #90   bf16     score 0.343    1.4s  2586 tokens
+09:21:05 samsum       #90   kivi4    score 0.338    1.5s  2586 tokens
+09:21:07 samsum       #90   kivi2    score 0.400    1.4s  2586 tokens
+09:21:07 samsum       #90   token2   score 0.111    0.3s  2586 tokens
+09:21:08 samsum       #90   channel2 score 0.475    1.2s  2586 tokens
+09:21:08 samsum       #90   tokchan2 score 0.000    0.1s  2586 tokens
+09:21:11 samsum       #96   bf16     score 0.444    2.3s  4096 tokens (truncated)
+09:21:14 samsum       #96   kivi4    score 0.357    2.9s  4096 tokens (truncated)
+09:21:17 samsum       #96   kivi2    score 0.412    2.9s  4096 tokens (truncated)
+09:21:17 samsum       #96   token2   score 0.118    0.4s  4096 tokens (truncated)
+09:21:19 samsum       #96   channel2 score 0.000    2.4s  4096 tokens (truncated)
+09:21:19 samsum       #96   tokchan2 score 0.000    0.2s  4096 tokens (truncated)
+09:21:22 samsum       #97   bf16     score 0.200    2.3s  4096 tokens (truncated)
+09:21:25 samsum       #97   kivi4    score 0.200    2.9s  4096 tokens (truncated)
+09:21:26 samsum       #97   kivi2    score 0.194    1.2s  4096 tokens (truncated)
+09:21:26 samsum       #97   token2   score 0.125    0.2s  4096 tokens (truncated)
+09:21:27 samsum       #97   channel2 score 0.083    0.7s  4096 tokens (truncated)
+09:21:28 samsum       #97   tokchan2 score 0.000    1.6s  4096 tokens (truncated)
+09:21:31 samsum       #102  bf16     score 0.667    2.4s  4096 tokens (truncated)
+09:21:34 samsum       #102  kivi4    score 0.476    3.0s  4096 tokens (truncated)
+09:21:37 samsum       #102  kivi2    score 0.609    2.8s  4096 tokens (truncated)
+09:21:37 samsum       #102  token2   score 0.000    0.4s  4096 tokens (truncated)
+09:21:39 samsum       #102  channel2 score 0.364    2.4s  4096 tokens (truncated)
+09:21:41 samsum       #102  tokchan2 score 0.061    1.8s  4096 tokens (truncated)
+09:21:44 samsum       #103  bf16     score 0.273    2.3s  3134 tokens
+09:21:46 samsum       #103  kivi4    score 0.273    2.9s  3134 tokens
+09:21:49 samsum       #103  kivi2    score 0.261    2.8s  3134 tokens
+09:21:50 samsum       #103  token2   score 0.000    0.5s  3134 tokens
+09:21:52 samsum       #103  channel2 score 0.273    2.3s  3134 tokens
+09:21:53 samsum       #103  tokchan2 score 0.154    0.9s  3134 tokens
+09:21:55 samsum       #108  bf16     score 0.342    2.3s  4096 tokens (truncated)
+09:21:58 samsum       #108  kivi4    score 0.400    2.9s  4096 tokens (truncated)
+09:22:01 samsum       #108  kivi2    score 0.431    2.8s  4096 tokens (truncated)
+09:22:03 samsum       #108  token2   score 0.108    2.1s  4096 tokens (truncated)
+09:22:06 samsum       #108  channel2 score 0.182    2.3s  4096 tokens (truncated)
+09:22:06 samsum       #108  tokchan2 score 0.111    0.5s  4096 tokens (truncated)
+09:22:08 samsum       #136  bf16     score 0.267    2.2s  2896 tokens
+09:22:11 samsum       #136  kivi4    score 0.237    2.8s  2896 tokens
+09:22:14 samsum       #136  kivi2    score 0.282    2.8s  2896 tokens
+09:22:14 samsum       #136  token2   score 0.000    0.5s  2896 tokens
+09:22:17 samsum       #136  channel2 score 0.349    2.4s  2896 tokens
+09:22:18 samsum       #136  tokchan2 score 0.045    1.1s  2896 tokens
+09:22:20 samsum       #139  bf16     score 0.667    2.4s  4096 tokens (truncated)
+09:22:23 samsum       #139  kivi4    score 0.667    2.9s  4096 tokens (truncated)
+09:22:26 samsum       #139  kivi2    score 0.520    2.8s  4096 tokens (truncated)
+09:22:27 samsum       #139  token2   score 0.222    0.7s  4096 tokens (truncated)
+09:22:29 samsum       #139  channel2 score 0.649    2.3s  4096 tokens (truncated)
+09:22:32 samsum       #139  tokchan2 score 0.071    2.8s  4096 tokens (truncated)
+09:22:33 samsum       #154  bf16     score 0.444    0.9s  4096 tokens (truncated)
+09:22:34 samsum       #154  kivi4    score 0.444    1.1s  4096 tokens (truncated)
+09:22:35 samsum       #154  kivi2    score 0.444    1.0s  4096 tokens (truncated)
+09:22:36 samsum       #154  token2   score 0.000    1.2s  4096 tokens (truncated)
+09:22:38 samsum       #154  channel2 score 0.129    2.4s  4096 tokens (truncated)
+09:22:39 samsum       #154  tokchan2 score 0.000    0.3s  4096 tokens (truncated)
+09:22:41 samsum       #156  bf16     score 0.720    2.4s  4096 tokens (truncated)
+09:22:44 samsum       #156  kivi4    score 0.692    2.9s  4096 tokens (truncated)
+09:22:47 samsum       #156  kivi2    score 0.615    2.9s  4096 tokens (truncated)
+09:22:47 samsum       #156  token2   score 0.154    0.2s  4096 tokens (truncated)
+09:22:48 samsum       #156  channel2 score 0.267    1.4s  4096 tokens (truncated)
+09:22:49 samsum       #156  tokchan2 score 0.167    0.2s  4096 tokens (truncated)
+09:22:51 samsum       #172  bf16     score 0.444    2.4s  4096 tokens (truncated)
+09:22:54 samsum       #172  kivi4    score 0.444    2.9s  4096 tokens (truncated)
+09:22:55 samsum       #172  kivi2    score 0.632    1.2s  4096 tokens (truncated)
+09:22:55 samsum       #172  token2   score 0.182    0.2s  4096 tokens (truncated)
+09:22:58 samsum       #172  channel2 score 0.437    2.4s  4096 tokens (truncated)
+09:22:58 samsum       #172  tokchan2 score 0.118    0.7s  4096 tokens (truncated)
+09:23:00 samsum       #179  bf16     score 0.275    1.1s  4096 tokens (truncated)
+09:23:01 samsum       #179  kivi4    score 0.200    1.2s  4096 tokens (truncated)
+09:23:04 samsum       #179  kivi2    score 0.345    2.9s  4096 tokens (truncated)
+09:23:04 samsum       #179  token2   score 0.000    0.2s  4096 tokens (truncated)
+09:23:06 samsum       #179  channel2 score 0.185    2.4s  4096 tokens (truncated)
+09:23:07 samsum       #179  tokchan2 score 0.000    0.2s  4096 tokens (truncated)
+09:23:09 samsum       #182  bf16     score 0.350    2.4s  4096 tokens (truncated)
+09:23:12 samsum       #182  kivi4    score 0.318    2.9s  4096 tokens (truncated)
+09:23:15 samsum       #182  kivi2    score 0.300    2.9s  4096 tokens (truncated)
+09:23:16 samsum       #182  token2   score 0.235    0.9s  4096 tokens (truncated)
+09:23:18 samsum       #182  channel2 score 0.294    2.5s  4096 tokens (truncated)
+09:23:18 samsum       #182  tokchan2 score 0.000    0.2s  4096 tokens (truncated)
+09:23:20 samsum       #193  bf16     score 0.625    1.2s  4096 tokens (truncated)
+09:23:21 samsum       #193  kivi4    score 0.509    1.6s  4096 tokens (truncated)
+09:23:23 samsum       #193  kivi2    score 0.426    1.6s  4096 tokens (truncated)
+09:23:24 samsum       #193  token2   score 0.077    0.8s  4096 tokens (truncated)
+09:23:26 samsum       #193  channel2 score 0.121    2.4s  4096 tokens (truncated)
+09:23:29 samsum       #193  tokchan2 score 0.080    3.0s  4096 tokens (truncated)
+09:23:31 lcc          #5    bf16     score 0.250    1.3s  3794 tokens
+09:23:33 lcc          #5    kivi4    score 0.250    1.5s  3794 tokens
+09:23:34 lcc          #5    kivi2    score 0.390    1.5s  3794 tokens
+09:23:36 lcc          #5    token2   score 0.260    1.7s  3794 tokens
+09:23:37 lcc          #5    channel2 score 0.160    1.3s  3794 tokens
+09:23:39 lcc          #5    tokchan2 score 0.180    1.5s  3794 tokens
+09:23:40 lcc          #9    bf16     score 1.000    1.2s  1674 tokens
+09:23:41 lcc          #9    kivi4    score 1.000    1.5s  1674 tokens
+09:23:43 lcc          #9    kivi2    score 0.110    1.4s  1674 tokens
+09:23:45 lcc          #9    token2   score 0.100    1.7s  1674 tokens
+09:23:46 lcc          #9    channel2 score 0.000    1.2s  1674 tokens
+09:23:47 lcc          #9    tokchan2 score 0.110    1.5s  1674 tokens
+09:23:48 lcc          #57   bf16     score 0.950    1.2s  2456 tokens
+09:23:50 lcc          #57   kivi4    score 1.000    1.5s  2456 tokens
+09:23:51 lcc          #57   kivi2    score 0.370    1.5s  2456 tokens
+09:23:53 lcc          #57   token2   score 0.080    1.6s  2456 tokens
+09:23:54 lcc          #57   channel2 score 0.150    1.2s  2456 tokens
+09:23:56 lcc          #57   tokchan2 score 0.100    1.4s  2456 tokens
+09:23:57 lcc          #66   bf16     score 0.320    1.1s  1592 tokens
+09:23:58 lcc          #66   kivi4    score 0.320    1.4s  1592 tokens
+09:23:59 lcc          #66   kivi2    score 0.320    1.4s  1592 tokens
+09:24:01 lcc          #66   token2   score 0.200    1.6s  1592 tokens
+09:24:02 lcc          #66   channel2 score 0.000    1.1s  1592 tokens
+09:24:04 lcc          #66   tokchan2 score 0.190    1.4s  1592 tokens
+09:24:05 lcc          #73   bf16     score 0.380    1.1s  1410 tokens
+09:24:06 lcc          #73   kivi4    score 0.430    1.4s  1410 tokens
+09:24:07 lcc          #73   kivi2    score 0.380    1.4s  1410 tokens
+09:24:09 lcc          #73   token2   score 0.280    1.6s  1410 tokens
+09:24:10 lcc          #73   channel2 score 0.420    1.1s  1410 tokens
+09:24:11 lcc          #73   tokchan2 score 0.170    1.4s  1410 tokens
+09:24:13 lcc          #108  bf16     score 0.360    1.1s  1435 tokens
+09:24:14 lcc          #108  kivi4    score 0.360    1.4s  1435 tokens
+09:24:15 lcc          #108  kivi2    score 0.000    1.4s  1435 tokens
+09:24:17 lcc          #108  token2   score 0.290    1.6s  1435 tokens
+09:24:18 lcc          #108  channel2 score 0.000    1.1s  1435 tokens
+09:24:19 lcc          #108  tokchan2 score 0.240    1.4s  1435 tokens
+09:24:21 lcc          #111  bf16     score 0.390    1.1s  2874 tokens
+09:24:22 lcc          #111  kivi4    score 0.390    1.4s  2874 tokens
+09:24:23 lcc          #111  kivi2    score 0.390    1.4s  2874 tokens
+09:24:25 lcc          #111  token2   score 0.410    1.7s  2874 tokens
+09:24:26 lcc          #111  channel2 score 0.390    1.2s  2874 tokens
+09:24:28 lcc          #111  tokchan2 score 0.360    1.4s  2874 tokens
+09:24:29 lcc          #143  bf16     score 0.390    1.2s  4096 tokens (truncated)
+09:24:30 lcc          #143  kivi4    score 0.390    1.5s  4096 tokens (truncated)
+09:24:32 lcc          #143  kivi2    score 0.040    1.5s  4096 tokens (truncated)
+09:24:34 lcc          #143  token2   score 0.040    1.7s  4096 tokens (truncated)
+09:24:35 lcc          #143  channel2 score 0.400    1.3s  4096 tokens (truncated)
+09:24:36 lcc          #143  tokchan2 score 0.040    1.5s  4096 tokens (truncated)
+09:24:37 lcc          #145  bf16     score 0.500    1.2s  1811 tokens
+09:24:39 lcc          #145  kivi4    score 0.500    1.4s  1811 tokens
+09:24:40 lcc          #145  kivi2    score 0.690    1.4s  1811 tokens
+09:24:42 lcc          #145  token2   score 0.280    1.6s  1811 tokens
+09:24:43 lcc          #145  channel2 score 0.000    1.2s  1811 tokens
+09:24:45 lcc          #145  tokchan2 score 0.210    1.5s  1811 tokens
+09:24:46 lcc          #167  bf16     score 0.270    1.2s  1896 tokens
+09:24:47 lcc          #167  kivi4    score 0.270    1.4s  1896 tokens
+09:24:49 lcc          #167  kivi2    score 0.270    1.4s  1896 tokens
+09:24:50 lcc          #167  token2   score 0.000    1.6s  1896 tokens
+09:24:51 lcc          #167  channel2 score 0.270    1.2s  1896 tokens
+09:24:53 lcc          #167  tokchan2 score 0.090    1.4s  1896 tokens
+09:24:54 lcc          #171  bf16     score 0.100    1.2s  2651 tokens
+09:24:56 lcc          #171  kivi4    score 0.000    1.4s  2651 tokens
+09:24:57 lcc          #171  kivi2    score 0.000    1.5s  2651 tokens
+09:24:59 lcc          #171  token2   score 0.100    1.7s  2651 tokens
+09:25:00 lcc          #171  channel2 score 0.240    1.2s  2651 tokens
+09:25:01 lcc          #171  tokchan2 score 0.070    1.5s  2651 tokens
+09:25:03 lcc          #187  bf16     score 0.390    1.2s  2570 tokens
+09:25:04 lcc          #187  kivi4    score 0.390    1.5s  2570 tokens
+09:25:06 lcc          #187  kivi2    score 0.920    1.5s  2570 tokens
+09:25:07 lcc          #187  token2   score 0.110    1.6s  2570 tokens
+09:25:08 lcc          #187  channel2 score 0.360    1.2s  2570 tokens
+09:25:10 lcc          #187  tokchan2 score 0.250    1.4s  2570 tokens
+09:25:11 lcc          #195  bf16     score 0.800    1.2s  1599 tokens
+09:25:12 lcc          #195  kivi4    score 0.800    1.4s  1599 tokens
+09:25:14 lcc          #195  kivi2    score 0.120    1.4s  1599 tokens
+09:25:15 lcc          #195  token2   score 0.110    1.6s  1599 tokens
+09:25:17 lcc          #195  channel2 score 0.060    1.2s  1599 tokens
+09:25:18 lcc          #195  tokchan2 score 0.110    1.4s  1599 tokens
+09:25:19 lcc          #204  bf16     score 0.000    1.1s  1379 tokens
+09:25:21 lcc          #204  kivi4    score 0.000    1.4s  1379 tokens
+09:25:22 lcc          #204  kivi2    score 0.360    1.4s  1379 tokens
+09:25:24 lcc          #204  token2   score 0.220    1.6s  1379 tokens
+09:25:25 lcc          #204  channel2 score 0.000    1.2s  1379 tokens
+09:25:26 lcc          #204  tokchan2 score 0.120    1.4s  1379 tokens
+09:25:28 lcc          #209  bf16     score 0.110    1.3s  4096 tokens (truncated)
+09:25:29 lcc          #209  kivi4    score 0.110    1.5s  4096 tokens (truncated)
+09:25:31 lcc          #209  kivi2    score 0.050    1.5s  4096 tokens (truncated)
+09:25:32 lcc          #209  token2   score 0.200    1.7s  4096 tokens (truncated)
+09:25:34 lcc          #209  channel2 score 0.050    1.3s  4096 tokens (truncated)
+09:25:35 lcc          #209  tokchan2 score 0.100    1.5s  4096 tokens (truncated)
+09:25:36 lcc          #228  bf16     score 0.160    1.2s  1844 tokens
+09:25:38 lcc          #228  kivi4    score 0.160    1.4s  1844 tokens
+09:25:39 lcc          #228  kivi2    score 0.720    1.4s  1844 tokens
+09:25:41 lcc          #228  token2   score 0.190    1.7s  1844 tokens
+09:25:42 lcc          #228  channel2 score 0.120    1.2s  1844 tokens
+09:25:43 lcc          #228  tokchan2 score 0.120    1.5s  1844 tokens
+09:25:45 lcc          #245  bf16     score 0.410    1.3s  4096 tokens (truncated)
+09:25:46 lcc          #245  kivi4    score 0.410    1.5s  4096 tokens (truncated)
+09:25:48 lcc          #245  kivi2    score 0.000    1.5s  4096 tokens (truncated)
+09:25:50 lcc          #245  token2   score 0.280    1.7s  4096 tokens (truncated)
+09:25:51 lcc          #245  channel2 score 0.000    1.3s  4096 tokens (truncated)
+09:25:52 lcc          #245  tokchan2 score 0.070    1.6s  4096 tokens (truncated)
+09:25:54 lcc          #246  bf16     score 0.470    1.2s  1808 tokens
+09:25:55 lcc          #246  kivi4    score 0.470    1.5s  1808 tokens
+09:25:57 lcc          #246  kivi2    score 0.530    1.4s  1808 tokens
+09:25:58 lcc          #246  token2   score 0.120    1.7s  1808 tokens
+09:25:59 lcc          #246  channel2 score 0.000    1.2s  1808 tokens
+09:26:01 lcc          #246  tokchan2 score 0.160    1.4s  1808 tokens
+09:26:02 lcc          #252  bf16     score 0.800    1.2s  2115 tokens
+09:26:03 lcc          #252  kivi4    score 0.590    1.4s  2115 tokens
+09:26:05 lcc          #252  kivi2    score 0.340    1.4s  2115 tokens
+09:26:07 lcc          #252  token2   score 0.190    1.6s  2115 tokens
+09:26:08 lcc          #252  channel2 score 0.370    1.2s  2115 tokens
+09:26:09 lcc          #252  tokchan2 score 0.310    1.5s  2115 tokens
+09:26:10 lcc          #270  bf16     score 0.890    1.2s  2146 tokens
+09:26:12 lcc          #270  kivi4    score 0.000    1.4s  2146 tokens
+09:26:13 lcc          #270  kivi2    score 0.220    1.4s  2146 tokens
+09:26:15 lcc          #270  token2   score 0.310    1.6s  2146 tokens
+09:26:16 lcc          #270  channel2 score 0.110    1.2s  2146 tokens
+09:26:18 lcc          #270  tokchan2 score 0.150    1.4s  2146 tokens
+09:26:19 lcc          #311  bf16     score 0.620    1.2s  4096 tokens (truncated)
+09:26:20 lcc          #311  kivi4    score 0.620    1.5s  4096 tokens (truncated)
+09:26:22 lcc          #311  kivi2    score 0.140    1.5s  4096 tokens (truncated)
+09:26:23 lcc          #311  token2   score 0.100    1.6s  4096 tokens (truncated)
+09:26:25 lcc          #311  channel2 score 0.660    1.2s  4096 tokens (truncated)
+09:26:26 lcc          #311  tokchan2 score 0.120    1.4s  4096 tokens (truncated)
+09:26:27 lcc          #316  bf16     score 0.280    1.1s  2416 tokens
+09:26:29 lcc          #316  kivi4    score 0.000    1.4s  2416 tokens
+09:26:30 lcc          #316  kivi2    score 0.490    1.4s  2416 tokens
+09:26:31 lcc          #316  token2   score 0.310    1.6s  2416 tokens
+09:26:33 lcc          #316  channel2 score 0.280    1.2s  2416 tokens
+09:26:34 lcc          #316  tokchan2 score 0.170    1.4s  2416 tokens
+09:26:35 lcc          #329  bf16     score 0.250    1.1s  1900 tokens
+09:26:37 lcc          #329  kivi4    score 0.250    1.4s  1900 tokens
+09:26:38 lcc          #329  kivi2    score 0.250    1.4s  1900 tokens
+09:26:39 lcc          #329  token2   score 0.290    1.6s  1900 tokens
+09:26:41 lcc          #329  channel2 score 0.450    1.1s  1900 tokens
+09:26:42 lcc          #329  tokchan2 score 0.130    1.4s  1900 tokens
+09:26:43 lcc          #367  bf16     score 0.500    1.1s  1790 tokens
+09:26:45 lcc          #367  kivi4    score 0.500    1.4s  1790 tokens
+09:26:46 lcc          #367  kivi2    score 0.360    1.5s  1790 tokens
+09:26:48 lcc          #367  token2   score 0.340    1.6s  1790 tokens
+09:26:49 lcc          #367  channel2 score 0.320    1.1s  1790 tokens
+09:26:50 lcc          #367  tokchan2 score 0.140    1.4s  1790 tokens
+09:26:51 lcc          #411  bf16     score 0.960    1.1s  1513 tokens
+09:26:53 lcc          #411  kivi4    score 0.960    1.4s  1513 tokens
+09:26:54 lcc          #411  kivi2    score 0.000    1.4s  1513 tokens
+09:26:56 lcc          #411  token2   score 0.000    1.6s  1513 tokens
+09:26:57 lcc          #411  channel2 score 0.960    1.2s  1513 tokens
+09:26:58 lcc          #411  tokchan2 score 0.250    1.4s  1513 tokens
+09:26:59 lcc          #419  bf16     score 0.540    1.2s  3038 tokens
+09:27:01 lcc          #419  kivi4    score 0.540    1.4s  3038 tokens
+09:27:02 lcc          #419  kivi2    score 0.000    1.4s  3038 tokens
+09:27:04 lcc          #419  token2   score 0.130    1.6s  3038 tokens
+09:27:05 lcc          #419  channel2 score 0.000    1.2s  3038 tokens
+09:27:06 lcc          #419  tokchan2 score 0.290    1.4s  3038 tokens
+09:27:08 lcc          #439  bf16     score 0.090    1.1s  2427 tokens
+09:27:09 lcc          #439  kivi4    score 0.120    1.4s  2427 tokens
+09:27:10 lcc          #439  kivi2    score 0.090    1.4s  2427 tokens
+09:27:12 lcc          #439  token2   score 0.000    1.6s  2427 tokens
+09:27:13 lcc          #439  channel2 score 0.060    1.2s  2427 tokens
+09:27:15 lcc          #439  tokchan2 score 0.230    1.5s  2427 tokens
+09:27:16 lcc          #444  bf16     score 0.430    1.2s  2219 tokens
+09:27:17 lcc          #444  kivi4    score 0.430    1.5s  2219 tokens
+09:27:19 lcc          #444  kivi2    score 0.380    1.4s  2219 tokens
+09:27:21 lcc          #444  token2   score 0.040    1.7s  2219 tokens
+09:27:22 lcc          #444  channel2 score 0.080    1.2s  2219 tokens
+09:27:23 lcc          #444  tokchan2 score 0.070    1.5s  2219 tokens
+09:27:24 lcc          #461  bf16     score 0.540    1.3s  3772 tokens
+09:27:26 lcc          #461  kivi4    score 0.540    1.5s  3772 tokens
+09:27:27 lcc          #461  kivi2    score 0.000    1.5s  3772 tokens
+09:27:29 lcc          #461  token2   score 0.350    1.7s  3772 tokens
+09:27:31 lcc          #461  channel2 score 0.330    1.3s  3772 tokens
+09:27:32 lcc          #461  tokchan2 score 0.150    1.6s  3772 tokens
+09:27:33 lcc          #479  bf16     score 0.800    1.2s  2461 tokens
+09:27:35 lcc          #479  kivi4    score 0.800    1.5s  2461 tokens
+09:27:36 lcc          #479  kivi2    score 0.300    1.5s  2461 tokens
+09:27:38 lcc          #479  token2   score 0.220    1.7s  2461 tokens
+09:27:39 lcc          #479  channel2 score 0.340    1.2s  2461 tokens
+09:27:41 lcc          #479  tokchan2 score 0.180    1.5s  2461 tokens
+09:27:44 repobench-p  #17   bf16     score 0.330    1.3s  4096 tokens (truncated)
+09:27:45 repobench-p  #17   kivi4    score 0.340    1.6s  4096 tokens (truncated)
+09:27:47 repobench-p  #17   kivi2    score 0.240    1.6s  4096 tokens (truncated)
+09:27:49 repobench-p  #17   token2   score 0.180    1.8s  4096 tokens (truncated)
+09:27:50 repobench-p  #17   channel2 score 0.140    1.3s  4096 tokens (truncated)
+09:27:52 repobench-p  #17   tokchan2 score 0.120    1.6s  4096 tokens (truncated)
+09:27:53 repobench-p  #29   bf16     score 0.690    1.3s  4096 tokens (truncated)
+09:27:55 repobench-p  #29   kivi4    score 0.690    1.6s  4096 tokens (truncated)
+09:27:56 repobench-p  #29   kivi2    score 0.630    1.6s  4096 tokens (truncated)
+09:27:58 repobench-p  #29   token2   score 0.130    1.8s  4096 tokens (truncated)
+09:27:59 repobench-p  #29   channel2 score 0.660    1.3s  4096 tokens (truncated)
+09:28:01 repobench-p  #29   tokchan2 score 0.070    1.6s  4096 tokens (truncated)
+09:28:02 repobench-p  #50   bf16     score 0.380    1.3s  4096 tokens (truncated)
+09:28:04 repobench-p  #50   kivi4    score 0.430    1.6s  4096 tokens (truncated)
+09:28:05 repobench-p  #50   kivi2    score 0.300    1.6s  4096 tokens (truncated)
+09:28:07 repobench-p  #50   token2   score 0.080    1.8s  4096 tokens (truncated)
+09:28:08 repobench-p  #50   channel2 score 0.370    1.3s  4096 tokens (truncated)
+09:28:10 repobench-p  #50   tokchan2 score 0.080    1.6s  4096 tokens (truncated)
+09:28:11 repobench-p  #51   bf16     score 0.470    1.3s  3790 tokens
+09:28:13 repobench-p  #51   kivi4    score 0.470    1.6s  3790 tokens
+09:28:14 repobench-p  #51   kivi2    score 0.090    1.6s  3790 tokens
+09:28:16 repobench-p  #51   token2   score 0.180    1.8s  3790 tokens
+09:28:17 repobench-p  #51   channel2 score 0.090    1.3s  3790 tokens
+09:28:19 repobench-p  #51   tokchan2 score 0.070    1.5s  3790 tokens
+09:28:20 repobench-p  #64   bf16     score 0.060    1.2s  2972 tokens
+09:28:22 repobench-p  #64   kivi4    score 0.060    1.5s  2972 tokens
+09:28:23 repobench-p  #64   kivi2    score 0.060    1.5s  2972 tokens
+09:28:25 repobench-p  #64   token2   score 0.120    1.7s  2972 tokens
+09:28:26 repobench-p  #64   channel2 score 0.720    1.3s  2972 tokens
+09:28:28 repobench-p  #64   tokchan2 score 0.090    1.5s  2972 tokens
+09:28:29 repobench-p  #104  bf16     score 0.790    1.2s  3145 tokens
+09:28:30 repobench-p  #104  kivi4    score 0.910    1.5s  3145 tokens
+09:28:32 repobench-p  #104  kivi2    score 0.120    1.5s  3145 tokens
+09:28:34 repobench-p  #104  token2   score 0.030    1.8s  3145 tokens
+09:28:35 repobench-p  #104  channel2 score 0.370    1.3s  3145 tokens
+09:28:36 repobench-p  #104  tokchan2 score 0.060    1.5s  3145 tokens
+09:28:38 repobench-p  #119  bf16     score 0.380    1.2s  2735 tokens
+09:28:39 repobench-p  #119  kivi4    score 0.340    1.4s  2735 tokens
+09:28:40 repobench-p  #119  kivi2    score 0.620    1.4s  2735 tokens
+09:28:42 repobench-p  #119  token2   score 0.240    1.6s  2735 tokens
+09:28:43 repobench-p  #119  channel2 score 0.470    1.2s  2735 tokens
+09:28:45 repobench-p  #119  tokchan2 score 0.200    1.4s  2735 tokens
+09:28:46 repobench-p  #162  bf16     score 0.000    1.2s  4097 tokens (truncated)
+09:28:47 repobench-p  #162  kivi4    score 0.000    1.4s  4097 tokens (truncated)
+09:28:49 repobench-p  #162  kivi2    score 0.380    1.5s  4097 tokens (truncated)
+09:28:50 repobench-p  #162  token2   score 0.110    1.7s  4097 tokens (truncated)
+09:28:52 repobench-p  #162  channel2 score 0.430    1.2s  4097 tokens (truncated)
+09:28:53 repobench-p  #162  tokchan2 score 0.110    1.5s  4097 tokens (truncated)
+09:28:54 repobench-p  #185  bf16     score 0.850    1.2s  4096 tokens (truncated)
+09:28:56 repobench-p  #185  kivi4    score 0.930    1.5s  4096 tokens (truncated)
+09:28:57 repobench-p  #185  kivi2    score 0.090    1.5s  4096 tokens (truncated)
+09:28:59 repobench-p  #185  token2   score 0.010    1.6s  4096 tokens (truncated)
+09:29:00 repobench-p  #185  channel2 score 0.220    1.2s  4096 tokens (truncated)
+09:29:02 repobench-p  #185  tokchan2 score 0.090    1.5s  4096 tokens (truncated)
+09:29:03 repobench-p  #204  bf16     score 1.000    1.2s  4096 tokens (truncated)
+09:29:04 repobench-p  #204  kivi4    score 1.000    1.5s  4096 tokens (truncated)
+09:29:06 repobench-p  #204  kivi2    score 0.350    1.4s  4096 tokens (truncated)
+09:29:07 repobench-p  #204  token2   score 0.120    1.7s  4096 tokens (truncated)
+09:29:09 repobench-p  #204  channel2 score 0.420    1.2s  4096 tokens (truncated)
+09:29:10 repobench-p  #204  tokchan2 score 0.120    1.5s  4096 tokens (truncated)
+09:29:11 repobench-p  #209  bf16     score 0.240    1.2s  4096 tokens (truncated)
+09:29:13 repobench-p  #209  kivi4    score 0.240    1.5s  4096 tokens (truncated)
+09:29:14 repobench-p  #209  kivi2    score 0.240    1.5s  4096 tokens (truncated)
+09:29:16 repobench-p  #209  token2   score 0.130    1.7s  4096 tokens (truncated)
+09:29:17 repobench-p  #209  channel2 score 0.410    1.3s  4096 tokens (truncated)
+09:29:19 repobench-p  #209  tokchan2 score 0.220    1.5s  4096 tokens (truncated)
+09:29:20 repobench-p  #210  bf16     score 0.650    1.2s  4096 tokens (truncated)
+09:29:22 repobench-p  #210  kivi4    score 0.650    1.5s  4096 tokens (truncated)
+09:29:23 repobench-p  #210  kivi2    score 0.370    1.5s  4096 tokens (truncated)
+09:29:25 repobench-p  #210  token2   score 0.180    1.7s  4096 tokens (truncated)
+09:29:26 repobench-p  #210  channel2 score 0.320    1.3s  4096 tokens (truncated)
+09:29:28 repobench-p  #210  tokchan2 score 0.190    1.5s  4096 tokens (truncated)
+09:29:29 repobench-p  #219  bf16     score 0.390    1.2s  4096 tokens (truncated)
+09:29:31 repobench-p  #219  kivi4    score 0.390    1.5s  4096 tokens (truncated)
+09:29:32 repobench-p  #219  kivi2    score 0.310    1.5s  4096 tokens (truncated)
+09:29:34 repobench-p  #219  token2   score 0.190    1.7s  4096 tokens (truncated)
+09:29:35 repobench-p  #219  channel2 score 0.190    1.3s  4096 tokens (truncated)
+09:29:37 repobench-p  #219  tokchan2 score 0.210    1.5s  4096 tokens (truncated)
+09:29:38 repobench-p  #231  bf16     score 0.000    1.2s  4096 tokens (truncated)
+09:29:39 repobench-p  #231  kivi4    score 0.000    1.5s  4096 tokens (truncated)
+09:29:41 repobench-p  #231  kivi2    score 0.000    1.5s  4096 tokens (truncated)
+09:29:43 repobench-p  #231  token2   score 0.070    1.7s  4096 tokens (truncated)
+09:29:44 repobench-p  #231  channel2 score 0.130    1.3s  4096 tokens (truncated)
+09:29:45 repobench-p  #231  tokchan2 score 0.230    1.5s  4096 tokens (truncated)
+09:29:47 repobench-p  #236  bf16     score 0.840    1.2s  4096 tokens (truncated)
+09:29:48 repobench-p  #236  kivi4    score 0.840    1.5s  4096 tokens (truncated)
+09:29:50 repobench-p  #236  kivi2    score 0.360    1.5s  4096 tokens (truncated)
+09:29:51 repobench-p  #236  token2   score 0.230    1.7s  4096 tokens (truncated)
+09:29:53 repobench-p  #236  channel2 score 0.840    1.3s  4096 tokens (truncated)
+09:29:54 repobench-p  #236  tokchan2 score 0.230    1.5s  4096 tokens (truncated)
+09:29:55 repobench-p  #240  bf16     score 0.240    1.2s  4096 tokens (truncated)
+09:29:57 repobench-p  #240  kivi4    score 0.650    1.5s  4096 tokens (truncated)
+09:29:58 repobench-p  #240  kivi2    score 0.720    1.5s  4096 tokens (truncated)
+09:30:00 repobench-p  #240  token2   score 0.030    1.7s  4096 tokens (truncated)
+09:30:01 repobench-p  #240  channel2 score 0.420    1.2s  4096 tokens (truncated)
+09:30:03 repobench-p  #240  tokchan2 score 0.250    1.5s  4096 tokens (truncated)
+09:30:04 repobench-p  #256  bf16     score 0.110    1.3s  4096 tokens (truncated)
+09:30:06 repobench-p  #256  kivi4    score 0.330    1.5s  4096 tokens (truncated)
+09:30:07 repobench-p  #256  kivi2    score 0.000    1.5s  4096 tokens (truncated)
+09:30:09 repobench-p  #256  token2   score 0.110    1.7s  4096 tokens (truncated)
+09:30:10 repobench-p  #256  channel2 score 0.300    1.2s  4096 tokens (truncated)
+09:30:12 repobench-p  #256  tokchan2 score 0.180    1.5s  4096 tokens (truncated)
+09:30:13 repobench-p  #278  bf16     score 0.420    1.3s  4096 tokens (truncated)
+09:30:15 repobench-p  #278  kivi4    score 0.410    1.5s  4096 tokens (truncated)
+09:30:16 repobench-p  #278  kivi2    score 0.000    1.5s  4096 tokens (truncated)
+09:30:18 repobench-p  #278  token2   score 0.090    1.7s  4096 tokens (truncated)
+09:30:19 repobench-p  #278  channel2 score 0.350    1.3s  4096 tokens (truncated)
+09:30:21 repobench-p  #278  tokchan2 score 0.070    1.5s  4096 tokens (truncated)
+09:30:22 repobench-p  #289  bf16     score 0.280    1.3s  4096 tokens (truncated)
+09:30:23 repobench-p  #289  kivi4    score 0.340    1.5s  4096 tokens (truncated)
+09:30:25 repobench-p  #289  kivi2    score 0.000    1.5s  4096 tokens (truncated)
+09:30:27 repobench-p  #289  token2   score 0.290    1.7s  4096 tokens (truncated)
+09:30:28 repobench-p  #289  channel2 score 0.050    1.3s  4096 tokens (truncated)
+09:30:29 repobench-p  #289  tokchan2 score 0.280    1.5s  4096 tokens (truncated)
+09:30:31 repobench-p  #293  bf16     score 0.290    1.2s  4096 tokens (truncated)
+09:30:32 repobench-p  #293  kivi4    score 0.290    1.5s  4096 tokens (truncated)
+09:30:34 repobench-p  #293  kivi2    score 0.000    1.6s  4096 tokens (truncated)
+09:30:36 repobench-p  #293  token2   score 0.200    1.7s  4096 tokens (truncated)
+09:30:37 repobench-p  #293  channel2 score 0.290    1.2s  4096 tokens (truncated)
+09:30:38 repobench-p  #293  tokchan2 score 0.160    1.5s  4096 tokens (truncated)
+09:30:40 repobench-p  #297  bf16     score 0.280    1.2s  4096 tokens (truncated)
+09:30:41 repobench-p  #297  kivi4    score 0.240    1.5s  4096 tokens (truncated)
+09:30:42 repobench-p  #297  kivi2    score 0.300    1.5s  4096 tokens (truncated)
+09:30:44 repobench-p  #297  token2   score 0.120    1.7s  4096 tokens (truncated)
+09:30:45 repobench-p  #297  channel2 score 0.070    1.2s  4096 tokens (truncated)
+09:30:47 repobench-p  #297  tokchan2 score 0.140    1.5s  4096 tokens (truncated)
+09:30:48 repobench-p  #359  bf16     score 0.230    1.2s  4008 tokens
+09:30:50 repobench-p  #359  kivi4    score 0.230    1.5s  4008 tokens
+09:30:51 repobench-p  #359  kivi2    score 0.230    1.5s  4008 tokens
+09:30:53 repobench-p  #359  token2   score 0.110    1.7s  4008 tokens
+09:30:54 repobench-p  #359  channel2 score 0.000    1.2s  4008 tokens
+09:30:55 repobench-p  #359  tokchan2 score 0.110    1.5s  4008 tokens
+09:30:57 repobench-p  #364  bf16     score 1.000    1.2s  4096 tokens (truncated)
+09:30:58 repobench-p  #364  kivi4    score 0.140    1.5s  4096 tokens (truncated)
+09:31:00 repobench-p  #364  kivi2    score 0.440    1.5s  4096 tokens (truncated)
+09:31:01 repobench-p  #364  token2   score 0.040    1.7s  4096 tokens (truncated)
+09:31:02 repobench-p  #364  channel2 score 0.330    1.2s  4096 tokens (truncated)
+09:31:04 repobench-p  #364  tokchan2 score 0.110    1.5s  4096 tokens (truncated)
+09:31:05 repobench-p  #379  bf16     score 0.930    1.2s  4096 tokens (truncated)
+09:31:07 repobench-p  #379  kivi4    score 0.930    1.4s  4096 tokens (truncated)
+09:31:08 repobench-p  #379  kivi2    score 0.720    1.5s  4096 tokens (truncated)
+09:31:10 repobench-p  #379  token2   score 0.140    1.7s  4096 tokens (truncated)
+09:31:11 repobench-p  #379  channel2 score 0.640    1.2s  4096 tokens (truncated)
+09:31:12 repobench-p  #379  tokchan2 score 0.340    1.5s  4096 tokens (truncated)
+09:31:14 repobench-p  #404  bf16     score 0.050    1.2s  4096 tokens (truncated)
+09:31:15 repobench-p  #404  kivi4    score 0.030    1.5s  4096 tokens (truncated)
+09:31:17 repobench-p  #404  kivi2    score 0.050    1.5s  4096 tokens (truncated)
+09:31:18 repobench-p  #404  token2   score 0.080    1.7s  4096 tokens (truncated)
+09:31:20 repobench-p  #404  channel2 score 0.050    1.2s  4096 tokens (truncated)
+09:31:21 repobench-p  #404  tokchan2 score 0.100    1.5s  4096 tokens (truncated)
+09:31:22 repobench-p  #427  bf16     score 0.710    1.2s  4096 tokens (truncated)
+09:31:24 repobench-p  #427  kivi4    score 0.710    1.5s  4096 tokens (truncated)
+09:31:25 repobench-p  #427  kivi2    score 0.240    1.5s  4096 tokens (truncated)
+09:31:27 repobench-p  #427  token2   score 0.140    1.7s  4096 tokens (truncated)
+09:31:28 repobench-p  #427  channel2 score 0.330    1.2s  4096 tokens (truncated)
+09:31:30 repobench-p  #427  tokchan2 score 0.320    1.4s  4096 tokens (truncated)
+09:31:31 repobench-p  #444  bf16     score 0.260    1.2s  4096 tokens (truncated)
+09:31:32 repobench-p  #444  kivi4    score 0.260    1.5s  4096 tokens (truncated)
+09:31:34 repobench-p  #444  kivi2    score 0.260    1.5s  4096 tokens (truncated)
+09:31:35 repobench-p  #444  token2   score 0.100    1.7s  4096 tokens (truncated)
+09:31:37 repobench-p  #444  channel2 score 0.000    1.2s  4096 tokens (truncated)
+09:31:38 repobench-p  #444  tokchan2 score 0.100    1.4s  4096 tokens (truncated)
+09:31:39 repobench-p  #448  bf16     score 0.380    1.2s  4095 tokens (truncated)
+09:31:41 repobench-p  #448  kivi4    score 0.310    1.5s  4095 tokens (truncated)
+09:31:42 repobench-p  #448  kivi2    score 0.220    1.5s  4095 tokens (truncated)
+09:31:44 repobench-p  #448  token2   score 0.020    1.7s  4095 tokens (truncated)
+09:31:45 repobench-p  #448  channel2 score 0.770    1.3s  4095 tokens (truncated)
+09:31:47 repobench-p  #448  tokchan2 score 0.150    1.5s  4095 tokens (truncated)
+09:31:48 repobench-p  #456  bf16     score 0.490    1.2s  4096 tokens (truncated)
+09:31:49 repobench-p  #456  kivi4    score 0.490    1.5s  4096 tokens (truncated)
+09:31:51 repobench-p  #456  kivi2    score 0.320    1.5s  4096 tokens (truncated)
+09:31:52 repobench-p  #456  token2   score 0.000    1.7s  4096 tokens (truncated)
+09:31:54 repobench-p  #456  channel2 score 0.000    1.3s  4096 tokens (truncated)
+09:31:55 repobench-p  #456  tokchan2 score 0.240    1.6s  4096 tokens (truncated)
+09:31:57 repobench-p  #484  bf16     score 0.460    1.3s  4096 tokens (truncated)
+09:31:58 repobench-p  #484  kivi4    score 0.460    1.5s  4096 tokens (truncated)
+09:32:00 repobench-p  #484  kivi2    score 0.270    1.5s  4096 tokens (truncated)
+09:32:01 repobench-p  #484  token2   score 0.170    1.7s  4096 tokens (truncated)
+09:32:03 repobench-p  #484  channel2 score 0.130    1.3s  4096 tokens (truncated)
+09:32:04 repobench-p  #484  tokchan2 score 0.170    1.5s  4096 tokens (truncated)
+09:32:10 scores (LongBench, 0-100):
+config          qasper       qmsum  multi_news        trec    triviaqa      samsum         lcc repobench-p   average
+bf16             20.61       21.07       24.18       73.33       86.67       45.83       46.50       44.00     45.27
+kivi4            22.30       20.38       24.53       76.67       86.67       43.36       42.00       43.70     44.95
+kivi2            25.41       20.54       23.32       66.67       68.22       40.85       27.43       26.43     37.36
+token2            2.45       10.35        8.66        0.00        5.20        7.80       18.50       12.13      8.14
+channel2          2.47       11.43       11.87       50.00       36.13       30.39       21.93       31.70     24.49
+tokchan2          2.73       10.97        8.63        0.00        1.41        5.95       16.27       16.03      7.75
+09:32:34 scores (LongBench, 0-100):
+config          qasper       qmsum  multi_news        trec    triviaqa      samsum         lcc repobench-p   average
+bf16             20.61       21.07       24.18       73.33       86.67       45.83       46.50       44.00     45.27
+kivi4            22.30       20.38       24.53       76.67       86.67       43.36       42.00       43.70     44.95
+kivi2            25.41       20.54       23.32       66.67       68.22       40.85       27.43       26.43     37.36
+token2            2.45       10.35        8.66        0.00        5.20        7.80       18.50       12.13      8.14
+channel2          2.47       11.43       11.87       50.00       36.13       30.39       21.93       31.70     24.49
+tokchan2          2.73       10.97        8.63        0.00        1.41        5.95       16.27       16.03      7.75
+01:49:42 scores (LongBench, 0-100):
+config          qasper       qmsum  multi_news        trec    triviaqa      samsum         lcc repobench-p   average
+bf16             20.61       21.07       24.18       73.33       86.67       45.83       46.50       44.00     45.27
+kivi4            22.30       20.38       24.53       76.67       86.67       43.36       42.00       43.70     44.95
+kivi2            25.41       20.54       23.32       66.67       68.22       40.85       27.43       26.43     37.36
+token2            2.45       10.35        8.66        0.00        5.20        7.80       18.50       12.13      8.14
+channel2          2.47       11.43       11.87       50.00       36.13       30.39       21.93       31.70     24.49
+tokchan2          2.73       10.97        8.63        0.00        1.41        5.95       16.27       16.03      7.75
