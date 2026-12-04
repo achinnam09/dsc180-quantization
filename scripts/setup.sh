@@ -5,7 +5,7 @@
 # the whole setup (see the README).
 #
 # Run on the machine:
-#     curl -LsSf https://raw.githubusercontent.com/achinnam09/dsc180-quantization/ac/week8/scripts/setup.sh | bash
+#     curl -LsSf https://raw.githubusercontent.com/achinnam09/dsc180-quantization/main/scripts/setup.sh | bash
 #   or, if the repo is already cloned:
 #     bash <repo>/scripts/setup.sh [branch]
 #
@@ -24,14 +24,14 @@
 # What it does:
 #   1. Writes $PERSIST/.kivi_env with PATH/HF_HOME/uv settings and sources it
 #      from ~/.bashrc. In a new shell: `source $PERSIST/.kivi_env`.
-#   2. Clones the repo (or fetches) and checks out the branch (default ac/week8).
+#   2. Clones the repo (or fetches) and checks out the branch (default main).
 #   3. Installs uv if missing, runs `uv sync --frozen` (exact versions from uv.lock).
 #   4. Checks for a CUDA GPU and bf16 support. Without a GPU it only warns:
 #      everything still runs on CPU/MPS, just slowly.
 
 set -euo pipefail
 
-BRANCH="${1:-ac/week8}"
+BRANCH="${1:-main}"
 REPO_URL="https://github.com/achinnam09/dsc180-quantization.git"
 
 die() { echo "ERROR: $*" >&2; exit 1; }

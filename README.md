@@ -9,7 +9,7 @@ The project reimplements and tests [KIVI](https://arxiv.org/abs/2402.02750) on *
 We test it in two ways:
 
 1. **Offline:** save the real Q/K/V tensors from one prompt, quantize them, and measure how much error each method adds to attention.
-2. **During generation:** run the model with a quantized KV cache, so the error passes through every layer and generated token, and score its answers with LongBench's official metrics.
+2. **During generation:** run the model with a quantized KV cache, so the error passes through every layer and generated token, and score its answers on 240 LongBench prompts with LongBench's official metrics.
 
 Only the KV cache is quantized. The model weights stay in bf16.
 
@@ -18,13 +18,13 @@ Only the KV cache is quantized. The model weights stay in bf16.
 Requirements: [uv](https://docs.astral.sh/uv/getting-started/installation/). It installs Python 3.13 (`.python-version`) and the exact package versions in `uv.lock`.
 
 ```bash
-git clone --branch ac/week8 https://github.com/achinnam09/dsc180-quantization.git
+git clone https://github.com/achinnam09/dsc180-quantization.git
 cd dsc180-quantization
 uv sync --frozen
 uv run pytest        # no model or dataset download; under a minute
 ```
 
-Run every command in this README from the repository root.
+Run every command in this README from the repository root. Everything runs on a CUDA GPU, Apple Silicon (MPS) or CPU; only the LongBench generation is slow without a GPU. The scripts in `scripts/` are optional conveniences for a remote GPU machine; the `uv run` commands below reproduce every result on their own.
 
 ## Commands
 
@@ -32,11 +32,11 @@ Run every command in this README from the repository root.
 |---|---|---|---|
 | Unit tests | `uv run pytest` | nothing | nothing |
 | Data | `uv run python src/inference/pull_cache.py` | model + data download | `kv_snapshots/layer.pt` (~390 MB) |
-| Offline errors | `uv run python src/quantization/main.py` | the Data target | `results/*.csv`, `figures/*.png` |
-| One LongBench prompt | see [below](#one-longbench-prompt) | model + data download | `results/longbench/<run-name>/` |
-| LongBench subset | see [below](#longbench-subset-gpu) | GPU | `results/longbench/<run-name>/` |
+| Offline errors | `uv run python src/quantization/main.py` | the Data target | `results/error_summary.csv`, `figures/error*.png`, `figures/kv_magnitudes.png` |
+| LongBench generation | see [below](#longbench-generation) | model + data download; a GPU in practice | `results/longbench/subset_n30_*/` |
+| LongBench tables and figures | `uv run python src/evaluation/longbench_figures.py` | the LongBench runs (committed) | `results/longbench_*.csv`, `figures/longbench_*.png` |
 
-The Data target must run before Offline errors. The other targets are independent.
+The Data target must run before Offline errors, and LongBench generation before its tables and figures. Because the LongBench predictions are committed, the tables and figures can be rebuilt without running the model.
 
 ### Data and model
 
@@ -48,8 +48,6 @@ Nothing needs to be downloaded by hand. The first command that needs them downlo
 | Dataset (`data.zip`) | [`zai-org/LongBench`](https://huggingface.co/datasets/zai-org/LongBench) | `5e628be450b7e67fb7ae6e201bd6d8f7056f7672` |
 
 The code loads the latest revision; it does not pin these.
-
-**Hardware:** a CUDA GPU or Apple Silicon (MPS) is recommended. We developed on an 8 GB M2 MacBook. CPU works but is slow.
 
 ### Offline errors
 
@@ -66,65 +64,89 @@ Outputs:
 
 Running `main.py` overwrites these files.
 
-### One LongBench prompt
+### LongBench generation
 
-Reproduces the Qasper table in [Results](#generation-one-qasper-prompt). The two commands differ only in the prefill setting:
+30 prompts from each of KIVI's 8 LongBench tasks (240 prompts), 6 cache configurations, two prefill settings:
 
 ```bash
-# Prefill attention reads the quantized cache (default)
-uv run python src/evaluation/run_longbench.py --tasks qasper --n 1 --show \
-    --configs bf16 kivi4 kivi2 token2 channel2 --run-name task3_qasper_quantprefill
+# Exact prefill attention (KIVI paper): main result
+uv run python src/evaluation/run_longbench.py --n 30 --run-name subset_n30_exactprefill --exact-prefill
 
-# Prefill attention reads the exact K/V (KIVI paper)
-uv run python src/evaluation/run_longbench.py --tasks qasper --n 1 --show \
-    --configs bf16 kivi4 kivi2 token2 channel2 --run-name task3_qasper_exactprefill --exact-prefill
+# Prefill attention reads the quantized cache (stricter)
+uv run python src/evaluation/run_longbench.py --n 30 --run-name subset_n30_quantprefill
+
+# Tables and figures from both runs (no model needed)
+uv run python src/evaluation/longbench_figures.py
 ```
 
-Each run directory contains `args.json` (settings), `run.log`, `scores.json`, and `<config>/<task>.jsonl` (one prediction per line).
+The defaults are KIVI's 8 tasks and all 6 configurations. On an NVIDIA RTX 5000 Ada (32 GB) each run took about 75 minutes.
+
+Each run directory contains `args.json` (settings), `run.log` (one line per prompt), `scores.json`, and `<config>/<task>.jsonl` (one prediction per line, with its score).
 
 - Re-running the same command skips finished prompts, so an interrupted run resumes. **Use a new `--run-name` whenever you change a setting**, or old and new predictions will be mixed.
-- Add `--score-only` to re-score a finished run without generating. Pass the same `--tasks` and `--configs`.
-- `--help` lists every option.
+- Add `--score-only` to re-score a finished run without generating.
+- `--tasks`, `--configs`, `--n`, `--seed` and `--max-length` change what runs; `--help` lists every option.
+- **Without a GPU**, try a small run first, e.g. `--n 2 --tasks trec triviaqa --run-name small_test`.
 
-### LongBench subset (GPU)
+`longbench_figures.py` writes:
 
-This runs 30 prompts from each of KIVI's 8 LongBench tasks (240 prompts) on UCSD's DSMLP. **We have not completed this run yet, so there are no subset results to reproduce.**
+- `results/longbench_scores.csv`: task scores (0–100) for every configuration and prefill setting
+- `results/longbench_bf16_correct.csv`: the [bf16-correct](#prompts-bf16-got-right) counts per task
+- `figures/longbench_average.png`, `longbench_table_exactprefill.png`, `longbench_table_quantprefill.png`, `longbench_table_bf16_correct.png`
+
+`--threshold` (default 0.5) sets the per-prompt score that counts as "right" for the bf16-correct table.
+
+### Running on a remote GPU machine
+
+We ran the LongBench generation on a JupyterHub GPU server on [NRP Nautilus](https://nrp.ai/). Two optional scripts automate it:
+
+- `scripts/setup.sh`: clones the repo, installs uv and the packages, and checks the GPU. It writes `$PERSIST/.kivi_env` (paths for uv and the Hugging Face cache).
+- `scripts/run_kivi_tests.sh`: runs the unit tests, a one-prompt smoke test, then both LongBench runs (exact prefill first), and prints the score tables.
 
 ```bash
-# On dsmlp-login: launch a GPU pod, then open a shell in it
-launch-scipy-ml.sh -W DSC180A_FA26_001 -g 1 -c 4 -m 32 -b
-kubesh <pod-id>
-
-# In the pod: clone the repo, install uv and packages, check the GPU
-curl -LsSf https://raw.githubusercontent.com/achinnam09/dsc180-quantization/ac/week8/scripts/dsmlp_setup.sh | bash
-source ~/private/.kivi_env && cd ~/private/dsc180-quantization
+# In a terminal on the GPU machine. NRP's JupyterHub home is only 5 GB, so the
+# ~10 GB environment and model cache go to /tmp (rebuilt by re-running setup.sh
+# if the server restarts); the repo and results stay in the home directory.
+U=https://raw.githubusercontent.com/achinnam09/dsc180-quantization/main/scripts/setup.sh
+curl -fsSL "$U" -o ~/setup.sh
+CACHE_DIR=/tmp/kivi bash ~/setup.sh
 
 # Start everything in the background and follow the log
-mkdir -p logs && nohup bash scripts/run_kivi_tests.sh > logs/kivi_tests.log 2>&1 &
-tail -f logs/kivi_tests.log
+source ~/.kivi_env && cd ~/dsc180-quantization
+mkdir -p logs && nohup bash scripts/run_kivi_tests.sh > logs/kivi_tests_$(date +%m%d_%H%M).log 2>&1 &
+tail -f logs/kivi_tests_*.log
 ```
 
-`run_kivi_tests.sh` runs four stages in order. Choose some with `STAGES`, and the prompts per task with `N`:
+`run_kivi_tests.sh` runs these stages in order. Choose some with `STAGES`, and the prompts per task with `N`:
 
 | Stage | What it runs |
 |---|---|
 | `pytest` | Unit tests |
 | `smoke` | One Qasper prompt, 5 configurations |
-| `quant` | Subset, quantized prefill attention |
-| `exact` | Subset, exact prefill attention |
+| `exact` | LongBench subset, exact prefill attention |
+| `quant` | LongBench subset, quantized prefill attention |
 
 ```bash
 STAGES="pytest smoke" bash scripts/run_kivi_tests.sh
-N=5 STAGES="quant" bash scripts/run_kivi_tests.sh
+N=5 STAGES="exact" bash scripts/run_kivi_tests.sh
 ```
 
-If the pod has no `~/private`, the setup script uses `~` instead. Pods stop after 6 hours; run the same command again to resume. `scripts/fetch_results.sh` copies results back to your machine and needs an SSH host named `dsmlp`.
+On NRP JupyterHub, keep the browser tab open while the run is going: the server shuts down about an hour after the tab disconnects. If it stops, re-run the same command and finished prompts are skipped.
+
+To copy the results back, pack them on the server, download the file from the JupyterLab file browser (right-click, Download), and unpack it in your local clone:
+
+```bash
+# On the server (exclude JupyterLab's autosave copies)
+tar czf ~/kivi_results.tar.gz --exclude='.ipynb_checkpoints' results/longbench logs
+# On your machine, from the repo root
+tar xzf ~/Downloads/kivi_results.tar.gz
+```
 
 ### Reproducibility
 
 - **Offline errors:** no randomness; the prompt is fixed (`multifieldqa_en` #0).
-- **Generation:** greedy decoding. `--seed` (default 0) fixes which prompts are selected.
-- **Hardware:** bf16 arithmetic differs slightly between MPS and CUDA, so borderline answers can change. Our results are from MPS.
+- **Generation:** greedy decoding. `--seed` (default 0) fixes which prompts are selected, so every configuration sees the same prompts.
+- **Hardware:** bf16 arithmetic differs slightly between GPUs and between CUDA and MPS, so borderline answers can change. The offline results are from an M2 MacBook (MPS); the LongBench results are from an NVIDIA RTX 5000 Ada (CUDA).
 
 ## Configuration
 
@@ -133,7 +155,7 @@ If the pod has no `~/private`, the setup script uses `~` instead. Pods stop afte
 | `pull_cache.py` | `LONGBENCH_TASK`, `SAMPLE_INDEX`, `MAX_CONTEXT_TOKENS` (constants at the top) |
 | `main.py` | `BITS`, `GROUP_SIZE`, `RESIDUAL_LENGTH`, `NUM_QUERY_TOKENS` (constants at the top) |
 | `kivi_generate.py` | `MODEL_NAME`, `CONFIGS` |
-| `run_longbench.py` | Command-line options in `--help` |
+| `run_longbench.py`, `longbench_figures.py` | Command-line options in `--help` |
 
 Cache configurations (`CONFIGS` in `kivi_generate.py`), all with `G=32` and `R=128`:
 
@@ -142,8 +164,8 @@ Cache configurations (`CONFIGS` in `kivi_generate.py`), all with `G=32` and `R=1
 | `bf16` | not quantized | not quantized | 16 (baseline) |
 | `kivi4` | per channel | per token | 4 |
 | `kivi2` | per channel | per token | 2 |
-| `token2` | per token | per token | 2 |
 | `channel2` | per channel | per channel | 2 |
+| `token2` | per token | per token | 2 |
 | `tokchan2` | per token | per channel | 2 |
 
 ## Repository layout
@@ -151,23 +173,24 @@ Cache configurations (`CONFIGS` in `kivi_generate.py`), all with `G=32` and `R=1
 ```
 src/
   inference/
-    pull_cache.py         # Run Qwen3-1.7B on a LongBench prompt; save Q/K/V per layer
-    kivi_generate.py      # Model, LongBench loading, cache configs (make_cache)
+    pull_cache.py           # Run Qwen3-1.7B on a LongBench prompt; save Q/K/V per layer
+    kivi_generate.py        # Model, LongBench loading, cache configs (make_cache)
   quantization/
-    quantize.py           # Offline (numpy) per-channel / per-token quantizers
-    metrics.py            # Relative-error metrics
-    main.py               # Offline experiment: errors over the last 100 positions, CSVs, figures
-    visualize.py          # Plots
-    kivi_cache.py         # KIVICache: the quantized cache used during generation
+    quantize.py             # Offline (numpy) per-channel / per-token quantizers
+    metrics.py              # Relative-error metrics
+    main.py                 # Offline experiment: errors over the last 100 positions, CSVs, figures
+    visualize.py            # Offline plots
+    kivi_cache.py           # KIVICache: the quantized cache used during generation
   evaluation/
-    run_longbench.py      # LongBench generation and scoring
-    longbench_metrics.py  # Official LongBench metrics
-    config/               # Official LongBench prompt templates and max generation lengths
-scripts/                  # DSMLP setup, GPU run, and fetching results
-tests/                    # pytest unit tests
-figures/                  # Generated plots
-results/                  # Generated CSVs and LongBench runs
-kv_snapshots/             # (gitignored) tensors from pull_cache.py
+    run_longbench.py        # LongBench generation and scoring
+    longbench_metrics.py    # Official LongBench metrics
+    longbench_figures.py    # LongBench score tables, bf16-correct table, average-score figure
+    config/                 # Official LongBench prompt templates and max generation lengths
+scripts/                    # Optional: remote GPU setup and full run
+tests/                      # pytest unit tests
+figures/                    # Generated plots and tables
+results/                    # Generated CSVs and LongBench runs (predictions)
+kv_snapshots/               # (gitignored) tensors from pull_cache.py
 ```
 
 ## Background
@@ -198,7 +221,7 @@ X̂   = q · s + z
 
 Defaults: `bits=2`, `G=32`, `R=128`.
 
-Everything here is *fake quantization* (quantize, then dequantize right away). It measures the effect on accuracy, but **does not reduce memory use**.
+Everything here is *fake quantization* (quantize, then dequantize right away and store the result in bf16). It measures the effect on accuracy exactly, but **does not reduce memory use or speed up generation**; memory savings can only be computed, not measured, from this code.
 
 ### Offline experiment
 
@@ -219,8 +242,23 @@ Every metric is a norm-ratio relative error, `‖X − X̂‖ / ‖X‖`:
 
 `KIVICache` quantizes post-RoPE keys and values, as KIVI does.
 
-- **Prefill:** the prompt enters the cache at once and everything outside the residual is quantized. By default, prefill attention reads the quantized cache, so errors propagate from the first forward pass. With `--exact-prefill` it reads the exact K/V, as in the KIVI paper.
+- **Prefill:** the prompt enters the cache at once and everything outside the residual is quantized. With `--exact-prefill`, prefill attention reads the exact K/V and only later tokens see the quantized cache, as in the KIVI paper. Without it, prefill attention already reads the quantized cache, so every prompt token's hidden state carries quantization error.
 - **Decode:** keys collect in a residual and are quantized per channel once it reaches `R` tokens. Values leave a sliding window of `R` tokens one at a time and are quantized per token.
+
+### LongBench protocol
+
+Following KIVI and the official LongBench code: official prompt templates and maximum generation lengths, prompts longer than 4,096 tokens truncated in the middle, Qwen3's chat template (thinking disabled) except for the few-shot and code tasks, and greedy decoding. Each task's score is the mean per-prompt score × 100:
+
+| Task | Type | Metric |
+|---|---|---|
+| Qasper | Question answering on a paper | Word-level F1 |
+| QMSum | Query-based meeting summary | ROUGE-L |
+| MultiNews | Multi-document news summary | ROUGE-L |
+| TREC | Few-shot question classification | Classification accuracy |
+| TriviaQA | Few-shot trivia QA | Word-level F1 |
+| SAMSum | Few-shot dialogue summary | ROUGE-L |
+| LCC | Code completion | Edit similarity |
+| RepoBench-P | Repository-level code completion | Edit similarity |
 
 ## Results
 
@@ -241,19 +279,46 @@ KIVI has about 5× less combined attention-output error than either single schem
 
 ![Error comparison](figures/error_comparison.png)
 
-### Generation: one Qasper prompt
+### LongBench
 
-Qasper #53, 2,087 input tokens, QA-F1 (0–100) in parentheses. References: "using the Meaning Extraction Method" / "Unanswerable".
+240 prompts (30 per task), average over the 8 tasks (0–100):
 
-| Config | Quantized prefill | Exact prefill |
+| Config | Exact prefill (KIVI paper) | Quantized prefill |
 |---|---|---|
-| `bf16` | "yes" (0) | "yes" (0) |
-| `kivi4` | "yes" (0) | "yes" (0) |
-| `kivi2` | "unanswerable" (100) | "yes" (0) |
-| `token2` | gibberish (0) | "yes", then gibberish (0) |
-| `channel2` | rambles, ends in "Yes." (9.1) | "yes" (0) |
+| `bf16` | 45.27 | 45.27 |
+| `kivi4` | 45.22 | 44.95 |
+| `kivi2` | 43.50 | 37.36 |
+| `channel2` | 42.29 | 24.49 |
+| `token2` | 14.98 | 8.14 |
+| `tokchan2` | 15.20 | 7.75 |
 
-This is **one prompt**, and the model gets it wrong even without quantization. It checks that the pipeline runs end to end; it does not show that one method is more accurate. `kivi2`'s score of 100 is luck: it changed the answer, and one annotator had marked the question unanswerable.
+![Average LongBench score](figures/longbench_average.png)
+
+Per-task scores: [`figures/longbench_table_exactprefill.png`](figures/longbench_table_exactprefill.png), [`figures/longbench_table_quantprefill.png`](figures/longbench_table_quantprefill.png), and `results/longbench_scores.csv`.
+
+- **KIVI 4-bit is nearly lossless** in both settings.
+- **KIVI 2-bit is the best 2-bit layout** in both settings, and quantizing keys per token collapses accuracy, as KIVI predicts.
+- **Quantized prefill widens every gap.** KIVI 2-bit loses most on the code tasks (LCC, RepoBench-P). Per-channel values look harmless with exact prefill but fail with quantized prefill: with exact prefill, the prompt's hidden states never see quantization error.
+
+#### Prompts bf16 got right
+
+Restricted to the 86 prompts where bf16 scores at least 0.5, the number each configuration also gets right (score ≥ 0.5). QMSum and MultiNews are left out because bf16 never reaches 0.5 on them.
+
+| Config | Exact prefill | Quantized prefill |
+|---|---|---|
+| `kivi4` | 82/86 (95%) | 82/86 (95%) |
+| `kivi2` | 77/86 (90%) | 51/86 (59%) |
+| `channel2` | 71/86 (83%) | 31/86 (36%) |
+| `token2` | 15/86 (17%) | 2/86 (2%) |
+| `tokchan2` | 16/86 (19%) | 0/86 (0%) |
+
+Per task: [`figures/longbench_table_bf16_correct.png`](figures/longbench_table_bf16_correct.png) and `results/longbench_bf16_correct.csv`.
+
+### Limitations
+
+- **Simulated quantization:** accuracy is exact, but memory use and speed are those of the bf16 cache.
+- **Sample size:** 30 prompts per task, so differences of 1–2 points are within noise.
+- **Lexical metrics:** F1 and ROUGE-L reward matching the reference's wording, so absolute scores on the open-ended tasks are low even for bf16. Compare each configuration to bf16, which is scored the same way.
 
 ## References
 
