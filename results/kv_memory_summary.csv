@@ -1,0 +1,4 @@
+config,prompts,mean_cache_tokens,mean_bf16_mib,mean_cache_mib,ratio,min_ratio,max_ratio
+bf16,240,3696.171,404.269,404.269,1.000,1.000,1.000
+kivi4,240,3697.950,404.463,133.226,3.036,2.409,3.097
+kivi2,240,3704.171,405.144,84.029,4.821,3.431,5.005
