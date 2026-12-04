@@ -1,0 +1,28 @@
+{
+  "tasks": [
+    "qasper",
+    "qmsum",
+    "multi_news",
+    "trec",
+    "triviaqa",
+    "samsum",
+    "lcc",
+    "repobench-p"
+  ],
+  "n": 30,
+  "seed": 0,
+  "configs": [
+    "bf16",
+    "kivi4",
+    "kivi2",
+    "token2",
+    "channel2",
+    "tokchan2"
+  ],
+  "max_length": 4096,
+  "exact_prefill": true,
+  "run_name": "subset_n30_exactprefill",
+  "device": null,
+  "score_only": false,
+  "show": false
+}

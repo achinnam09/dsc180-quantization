@@ -1,6 +1,5 @@
 # Local virtual environments
 .venv/
-path/to/venv/
 
 # Python bytecode
 __pycache__/
@@ -14,3 +13,10 @@ kv_snapshots/
 
 # Local CodeGraph index
 .codegraph/
+
+# head errors
+results/head_errors.csv
+
+
+# Run logs (background GPU runs)
+logs/

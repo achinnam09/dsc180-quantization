@@ -1,13 +1,15 @@
 [project]
 name = "dsc180-quantization"
 version = "0.1.0"
-description = "Synthetic experiments comparing per-channel and per-token KV-cache quantization."
+description = "Reproduction of KIVI (2-bit asymmetric KV-cache quantization) on Qwen3-1.7B: offline attention-error analysis and LongBench evaluation."
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "accelerate>=1.15.0",
     "matplotlib>=3.10",
     "numpy>=2.2",
+    "rouge>=1.0.1",
+    "thefuzz>=0.22.1",
     "torch>=2.14.1",
     "transformers>=5.20.2",
 ]
