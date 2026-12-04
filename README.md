@@ -35,8 +35,9 @@ Run every command in this README from the repository root. Everything runs on a 
 | Offline errors | `uv run python src/quantization/main.py` | the Data target | `results/error_summary.csv`, `figures/error*.png`, `figures/kv_magnitudes.png` |
 | LongBench generation | see [below](#longbench-generation) | model + data download; a GPU in practice | `results/longbench/subset_n30_*/` |
 | LongBench tables and figures | `uv run python src/evaluation/longbench_figures.py` | the LongBench runs (committed) | `results/longbench_*.csv`, `figures/longbench_*.png` |
+| KV-cache memory | `uv run python src/evaluation/kv_memory.py` | the exact-prefill run (committed); tokenizer download | `results/kv_memory*.csv`, `figures/kv_memory_table.png` |
 
-The Data target must run before Offline errors, and LongBench generation before its tables and figures. Because the LongBench predictions are committed, the tables and figures can be rebuilt without running the model.
+The Data target must run before Offline errors, and LongBench generation before its tables, figures and memory analysis. Because the LongBench predictions are committed, these can be rebuilt without running the model.
 
 ### Data and model
 
@@ -77,6 +78,9 @@ uv run python src/evaluation/run_longbench.py --n 30 --run-name subset_n30_quant
 
 # Tables and figures from both runs (no model needed)
 uv run python src/evaluation/longbench_figures.py
+
+# Theoretical KV-cache memory (tokenizer only, no model weights)
+uv run python src/evaluation/kv_memory.py
 ```
 
 The defaults are KIVI's 8 tasks and all 6 configurations. On an NVIDIA RTX 5000 Ada (32 GB) each run took about 75 minutes.
@@ -95,6 +99,13 @@ Each run directory contains `args.json` (settings), `run.log` (one line per prom
 - `figures/longbench_average.png`, `longbench_table_exactprefill.png`, `longbench_table_quantprefill.png`, `longbench_table_bf16_correct.png`
 
 `--threshold` (default 0.5) sets the per-prompt score that counts as "right" for the bf16-correct table.
+
+`kv_memory.py` computes the [theoretical cache memory](#kv-cache-memory) of every exact-prefill prompt for bf16, KIVI 4-bit and KIVI 2-bit, and writes:
+
+- `results/kv_memory.csv`: one row per prompt and configuration (prompt tokens, generated tokens, memory, compression)
+- `results/kv_memory_summary.csv` and `figures/kv_memory_table.png`: the averages per configuration
+
+Use `--n` if the run used a different number of prompts per task.
 
 ### Running on a remote GPU machine
 
@@ -155,7 +166,7 @@ tar xzf ~/Downloads/kivi_results.tar.gz
 | `pull_cache.py` | `LONGBENCH_TASK`, `SAMPLE_INDEX`, `MAX_CONTEXT_TOKENS` (constants at the top) |
 | `main.py` | `BITS`, `GROUP_SIZE`, `RESIDUAL_LENGTH`, `NUM_QUERY_TOKENS` (constants at the top) |
 | `kivi_generate.py` | `MODEL_NAME`, `CONFIGS` |
-| `run_longbench.py`, `longbench_figures.py` | Command-line options in `--help` |
+| `run_longbench.py`, `longbench_figures.py`, `kv_memory.py` | Command-line options in `--help` |
 
 Cache configurations (`CONFIGS` in `kivi_generate.py`), all with `G=32` and `R=128`:
 
@@ -185,6 +196,7 @@ src/
     run_longbench.py        # LongBench generation and scoring
     longbench_metrics.py    # Official LongBench metrics
     longbench_figures.py    # LongBench score tables, bf16-correct table, average-score figure
+    kv_memory.py            # Theoretical KV-cache memory of the LongBench runs (KIVI vs bf16)
     config/                 # Official LongBench prompt templates and max generation lengths
 scripts/                    # Optional: remote GPU setup and full run
 tests/                      # pytest unit tests
@@ -314,9 +326,28 @@ Restricted to the 86 prompts where bf16 scores at least 0.5, the number each con
 
 Per task: [`figures/longbench_table_bf16_correct.png`](figures/longbench_table_bf16_correct.png) and `results/longbench_bf16_correct.csv`.
 
+### KV-cache memory
+
+Our cache is simulated (stored in bf16), so memory is computed, not measured. For each exact-prefill prompt, the cache length n is the prompt plus the generated answer (re-tokenized, so within about one token). Per layer, KV head and channel, with `R = 128`:
+
+- bf16: `2 · n · 16` bits
+- a quantized number costs `b + 1` bits: `b` for the code, plus its share of the group's 16-bit scale and 16-bit zero point (32 bits per `G = 32` numbers)
+- KIVI keys: `(n − n mod R)(b + 1) + (n mod R) · 16` (whole blocks of R are quantized; the rest is the residual)
+- KIVI values: `(n − R)(b + 1) + R · 16` (all but the newest R tokens are quantized)
+
+Multiplied by 28 layers × 8 KV heads × 128 channels. Compression is total bf16 memory over total KIVI memory, across the 240 prompts:
+
+| Config | Mean cache length | Mean memory | Compression |
+|---|---|---|---|
+| `bf16` | 3,696 tokens | 404 MiB | 1.00× |
+| `kivi4` | 3,698 tokens | 133 MiB | 3.04× |
+| `kivi2` | 3,704 tokens | 84 MiB | 4.82× |
+
+For long caches, compression approaches `16 / (b + 1)`: 5.33× at 2 bits and 3.2× at 4 bits. Shorter caches are compressed less, because the full-precision residual is a larger share of them. The other 2-bit layouts store the same `b + 1` bits per quantized number, so they need about the same memory as KIVI 2-bit while being much less accurate. These figures assume ideal bit packing and leave out the model weights, so they are not comparable to KIVI's measured peak-memory reduction (2.6×).
+
 ### Limitations
 
-- **Simulated quantization:** accuracy is exact, but memory use and speed are those of the bf16 cache.
+- **Simulated quantization:** accuracy is exact, but memory use and speed are those of the bf16 cache; the memory savings above are computed, not measured.
 - **Sample size:** 30 prompts per task, so differences of 1–2 points are within noise.
 - **Lexical metrics:** F1 and ROUGE-L reward matching the reference's wording, so absolute scores on the open-ended tasks are low even for bf16. Compare each configuration to bf16, which is scored the same way.
 
